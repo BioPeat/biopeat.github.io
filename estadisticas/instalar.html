@@ -1,0 +1,1544 @@
+<!doctype html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#edf2f8">
+<meta name="description" content="Instala gratis Estadísticas para baloncesto: importa actas FBM, apunta el Directo y entiende el rendimiento del equipo.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://estadisticas-fbm.pages.dev/instalar.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Estadísticas">
+<meta property="og:title" content="Estadísticas · Actas FBM y Directo en una sola app">
+<meta property="og:description" content="Importa actas FBM, apunta el Directo en pista y analiza tu equipo al instante. Gratis y privada.">
+<meta property="og:url" content="https://estadisticas-fbm.pages.dev/instalar.html">
+<meta property="og:image" content="https://estadisticas-fbm.pages.dev/landing/equipo.webp">
+<meta property="og:image:width" content="780">
+<meta property="og:image:height" content="1688">
+<meta property="og:image:alt" content="Panel móvil de Estadísticas para baloncesto">
+<meta name="twitter:card" content="summary_large_image">
+<title>Estadísticas · Instalar gratis</title>
+<link rel="manifest" href="manifest.json?v=12.3">
+<link rel="icon" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<script>
+try {
+  const t = localStorage.getItem('estadisticas_landing_theme') || (matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light');
+  document.documentElement.dataset.theme = t;
+  document.querySelector('meta[name="theme-color"]').content = t === 'dark' ? '#07101e' : '#edf2f8';
+} catch (_) {}
+</script>
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+
+:root {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --surface-alt: #eef2f6;
+  --ink: #0b1628;
+  --muted: #475569;
+  --line: #d8e0ea;
+  --cta-bg: #10233f;
+  --cta-ink: #ffffff;
+  --accent: #d92644;
+
+  --hero-bg: #edf2f8;
+  --hero-glow: rgba(16, 35, 63, 0.07);
+  --hero-ink: #0b1628;
+  --hero-muted: #475569;
+  --hero-line: rgba(11, 22, 40, 0.14);
+  --hero-court-stroke: rgba(16, 35, 63, 0.12);
+  --hero-court-accent: rgba(217, 38, 68, 0.42);
+  --hero-cta-bg: #10233f;
+  --hero-cta-ink: #ffffff;
+  --hero-cta-hover: #1b365d;
+  --stage-bg: rgba(255, 255, 255, 0.92);
+  --stage-border: #d4dde8;
+  --seg-bg: #e2e8f0;
+  --seg-active-bg: #10233f;
+  --seg-active-ink: #ffffff;
+  --device-bezel: #0f1f38;
+  --help-bg: #ffffff;
+  --header-hero-scroll: rgba(237, 242, 248, 0.92);
+  --final-bg: #edf2f8;
+  --final-ink: #0b1628;
+  --final-muted: #475569;
+
+  --f-display: "Space Grotesk", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --f-body: Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
+
+  --t-h2: clamp(1.75rem, 3vw, 2.5rem);
+  --t-body: 1rem;
+  --t-sm: 0.875rem;
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  color-scheme: light;
+}
+
+html[data-theme="dark"] {
+  --bg: #07101e;
+  --surface: #0e1a2e;
+  --surface-alt: #13223b;
+  --ink: #f4f7fb;
+  --muted: #9fb0c7;
+  --line: #1e304c;
+  --cta-bg: #f4f7fb;
+  --cta-ink: #07101e;
+  --accent: #fb5672;
+
+  --hero-bg: #081222;
+  --hero-glow: rgba(28, 63, 118, 0.42);
+  --hero-ink: #f8fafc;
+  --hero-muted: #b7c4d8;
+  --hero-line: rgba(248, 250, 252, 0.16);
+  --hero-court-stroke: rgba(248, 250, 252, 0.1);
+  --hero-court-accent: rgba(251, 86, 114, 0.36);
+  --hero-cta-bg: #f8fafc;
+  --hero-cta-ink: #081222;
+  --hero-cta-hover: #e2e8f0;
+  --stage-bg: rgba(14, 26, 46, 0.86);
+  --stage-border: rgba(248, 250, 252, 0.16);
+  --seg-bg: rgba(255, 255, 255, 0.08);
+  --seg-active-bg: #f8fafc;
+  --seg-active-ink: #081222;
+  --device-bezel: #050b14;
+  --help-bg: rgba(7, 16, 30, 0.85);
+  --header-hero-scroll: rgba(8, 18, 34, 0.9);
+  --final-bg: #081222;
+  --final-ink: #f8fafc;
+  --final-muted: #b7c4d8;
+
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--bg);
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--f-body);
+  font-size: var(--t-body);
+  line-height: 1.55;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+button { font: inherit; color: inherit; -webkit-tap-highlight-color: transparent; }
+
+.wrap {
+  width: min(1140px, calc(100% - 32px));
+  margin-inline: auto;
+}
+
+.skip {
+  position: fixed;
+  left: 16px;
+  top: -80px;
+  z-index: 100;
+  background: var(--cta-bg);
+  color: var(--cta-ink);
+  padding: 10px 16px;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: var(--t-sm);
+  text-decoration: none;
+}
+.skip:focus { top: 16px; }
+
+/* Header: single line, transparent over hero, clean surface once scrolled */
+.top {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 40;
+  color: var(--hero-ink);
+  background: transparent;
+  border-bottom: 1px solid transparent;
+  transition: background-color 200ms var(--ease), border-color 200ms var(--ease), color 200ms var(--ease);
+}
+
+.top.hero-scrolled {
+  color: var(--hero-ink);
+  background: var(--header-hero-scroll);
+  backdrop-filter: blur(12px);
+  border-bottom-color: var(--hero-line);
+}
+
+.top.scrolled {
+  color: var(--ink);
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(12px);
+  border-bottom-color: var(--line);
+}
+
+.nav {
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.logo {
+  width: 32px;
+  height: 32px;
+  border-radius: 7px;
+  flex-shrink: 0;
+}
+
+.brand-wordmark {
+  font-family: var(--f-display);
+  font-size: 1.1875rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1;
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.nav-link {
+  font-size: var(--t-sm);
+  font-weight: 500;
+  text-decoration: none;
+  opacity: 0.86;
+  transition: opacity 160ms var(--ease);
+  white-space: nowrap;
+}
+
+.nav-link:hover { opacity: 1; }
+
+.icon-btn {
+  width: 40px;
+  height: 40px;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 999px;
+  border: 1px solid var(--hero-line);
+  background: transparent;
+  cursor: pointer;
+  transition: border-color 160ms var(--ease), background-color 160ms var(--ease);
+}
+
+.top.scrolled .icon-btn {
+  border-color: var(--line);
+}
+
+.icon-btn:hover {
+  background: var(--surface-alt);
+}
+
+.icon-btn svg { width: 18px; height: 18px; }
+.theme-sun { display: none; }
+html[data-theme="dark"] .theme-moon { display: none; }
+html[data-theme="dark"] .theme-sun { display: block; }
+
+/* Hero: full-bleed basketball court stage from y = 0 */
+.hero {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(90% 60% at 50% 0%, var(--hero-glow) 0%, transparent 70%),
+    var(--hero-bg);
+  color: var(--hero-ink);
+  padding: 112px 0 80px;
+}
+
+.court-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.9;
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.hero h1 {
+  margin: 0;
+  max-width: 15ch;
+  font-family: var(--f-display);
+  font-size: clamp(2.5rem, 6.2vw, 5.125rem);
+  font-weight: 700;
+  line-height: 0.96;
+  letter-spacing: -0.04em;
+  color: var(--hero-ink);
+}
+
+.hero-lead {
+  margin: 22px 0 0;
+  max-width: 54ch;
+  font-size: var(--t-body);
+  color: var(--hero-muted);
+}
+
+.cta-row {
+  margin-top: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--hero-cta-bg);
+  color: var(--hero-cta-ink);
+  font-size: var(--t-body);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 180ms var(--ease), background-color 180ms var(--ease);
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  background: var(--hero-cta-hover);
+}
+
+.btn-primary i {
+  display: inline-flex;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.btn-primary b { font-weight: 600; }
+
+.link-open {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 4px;
+  font-size: var(--t-body);
+  font-weight: 500;
+  color: var(--hero-ink);
+  text-decoration: none;
+  border-bottom: 1px solid var(--hero-line);
+  transition: border-color 160ms var(--ease), opacity 160ms var(--ease);
+}
+
+.link-open:hover {
+  border-bottom-color: var(--hero-ink);
+}
+
+.install-help {
+  display: none;
+  margin-top: 20px;
+  max-width: 520px;
+  width: 100%;
+  padding: 16px 20px;
+  border-radius: 10px;
+  border: 1px solid var(--stage-border);
+  background: var(--help-bg);
+  color: var(--hero-ink);
+  text-align: left;
+  font-size: var(--t-sm);
+}
+
+.install-help.show { display: block; }
+.install-help strong { display: block; font-size: var(--t-body); margin-bottom: 6px; }
+.install-help-steps {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0;
+  color: var(--hero-ink);
+}
+.install-help-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+}
+.install-help-step svg { width: 16px; height: 16px; }
+.install-help-note { display: block; color: var(--hero-muted); }
+
+/* Wide interactive stage */
+.stage {
+  margin-top: 48px;
+  width: min(880px, 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.segmented {
+  display: inline-flex;
+  padding: 4px;
+  border-radius: 10px;
+  background: var(--seg-bg);
+  border: 1px solid var(--stage-border);
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.preview-tab {
+  min-height: 38px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--hero-muted);
+  font-size: var(--t-sm);
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 180ms var(--ease), color 180ms var(--ease);
+}
+
+.preview-tab[aria-selected="true"] {
+  background: var(--seg-active-bg);
+  color: var(--seg-active-ink);
+  font-weight: 600;
+}
+
+.stage-surface {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 290px) minmax(0, 1fr);
+  align-items: center;
+  gap: 32px;
+  padding: 28px 32px;
+  border-radius: 16px;
+  background: var(--stage-bg);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--stage-border);
+  text-align: left;
+}
+
+.device-frame {
+  width: 100%;
+  max-width: 280px;
+  margin-inline: auto;
+  padding: 8px;
+  border-radius: 26px;
+  background: var(--device-bezel);
+  border: 1px solid var(--stage-border);
+  cursor: pointer;
+}
+
+.device-screen {
+  overflow: hidden;
+  border-radius: 20px;
+  aspect-ratio: 780 / 1688;
+  background: var(--surface);
+}
+
+.device-screen img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  transition: opacity 160ms var(--ease);
+}
+
+.device-screen img.switching { opacity: 0.25; }
+
+.stage-meta h3 {
+  margin: 0 0 8px;
+  font-family: var(--f-display);
+  font-size: var(--t-h2);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  color: var(--hero-ink);
+}
+
+.stage-meta p {
+  margin: 0;
+  max-width: 40ch;
+  font-size: var(--t-body);
+  color: var(--hero-muted);
+}
+
+.stage-hint {
+  margin-top: 16px;
+  font-size: var(--t-sm);
+  color: var(--hero-muted);
+}
+
+/* Sections */
+.section {
+  padding: 88px 0;
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 72px;
+}
+
+/* Video demo section */
+.video-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
+  gap: 48px;
+  align-items: center;
+}
+
+.video-frame {
+  width: 100%;
+  max-width: 300px;
+  margin-inline: auto;
+  padding: 8px;
+  border-radius: 28px;
+  background: var(--device-bezel);
+  border: 1px solid var(--stage-border);
+  box-shadow: 0 24px 48px rgba(11, 22, 40, 0.14);
+}
+
+.video-screen {
+  overflow: hidden;
+  border-radius: 22px;
+  aspect-ratio: 9 / 16;
+  background: #060b14;
+}
+
+.video-screen video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #060b14;
+}
+
+.video-copy h2 {
+  margin: 0 0 12px;
+}
+
+.video-lead {
+  margin: 0 0 24px;
+  max-width: 52ch;
+  color: var(--muted);
+}
+
+.video-chapters {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.chapter-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 160ms var(--ease), background-color 160ms var(--ease), transform 160ms var(--ease);
+}
+
+.chapter-btn:hover {
+  border-color: var(--ink);
+  transform: translateY(-1px);
+}
+
+.chapter-btn[aria-current="true"] {
+  border-color: var(--accent);
+  background: var(--surface-alt);
+}
+
+.chapter-time {
+  font-family: var(--f-display);
+  font-size: var(--t-sm);
+  font-weight: 700;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.chapter-title {
+  font-size: var(--t-sm);
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.25;
+}
+
+.video-actions {
+  margin-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+}
+
+.video-actions .link-open {
+  color: var(--ink);
+  border-bottom-color: var(--line);
+}
+
+.video-actions .link-open:hover {
+  border-bottom-color: var(--ink);
+}
+
+.section-alt {
+  background: var(--surface-alt);
+}
+
+.section h2 {
+  margin: 0 0 40px;
+  max-width: 22ch;
+  font-family: var(--f-display);
+  font-size: var(--t-h2);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+
+/* 3 Steps: hairline ruled columns, real sequence numbers */
+.three-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--line);
+}
+
+.step {
+  padding: 28px 28px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.step + .step {
+  padding-left: 28px;
+  border-left: 1px solid var(--line);
+}
+
+.step-num {
+  font-family: var(--f-display);
+  font-size: var(--t-sm);
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.step h3 {
+  margin: 0;
+  font-family: var(--f-display);
+  font-size: var(--t-body);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.step p {
+  margin: 0;
+  max-width: 34ch;
+  color: var(--muted);
+}
+
+/* Gallery: 4 real screenshots */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.shot {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.shot-trigger {
+  display: block;
+  width: 100%;
+  padding: 14px 14px 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  cursor: pointer;
+  overflow: hidden;
+  text-align: left;
+  transition: transform 200ms var(--ease), border-color 200ms var(--ease);
+}
+
+.shot-trigger:hover {
+  transform: translateY(-2px);
+  border-color: var(--ink);
+}
+
+.shot-frame {
+  overflow: hidden;
+  border-radius: 10px 10px 0 0;
+  border: 1px solid var(--line);
+  border-bottom: 0;
+  aspect-ratio: 780 / 1280;
+  background: var(--surface-alt);
+}
+
+.shot-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.shot-body h3 {
+  margin: 0 0 4px;
+  font-family: var(--f-display);
+  font-size: var(--t-body);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.shot-body p {
+  margin: 0;
+  font-size: var(--t-sm);
+  color: var(--muted);
+}
+
+/* Capabilities: 6 items in hairline architectural grid */
+.benefits {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--line);
+}
+
+.benefit {
+  padding: 28px 24px 28px 0;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.benefit-icon {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--accent);
+}
+
+.benefit h3 {
+  margin: 0 0 4px;
+  font-family: var(--f-display);
+  font-size: var(--t-body);
+  font-weight: 700;
+}
+
+.benefit p {
+  margin: 0;
+  max-width: 34ch;
+  color: var(--muted);
+}
+
+/* FAQ: editorial 2-column split */
+.faq-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: 48px;
+  align-items: start;
+}
+
+.faq-layout h2 { margin: 0; }
+
+.faq-list {
+  border-top: 1px solid var(--line);
+}
+
+.faq-list details {
+  border-bottom: 1px solid var(--line);
+}
+
+.faq-list summary {
+  list-style: none;
+  padding: 20px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  cursor: pointer;
+  font-family: var(--f-display);
+  font-size: var(--t-body);
+  font-weight: 700;
+}
+
+.faq-list summary::-webkit-details-marker { display: none; }
+
+.faq-list summary::after {
+  content: "+";
+  font-size: 1.25rem;
+  font-weight: 400;
+  color: var(--muted);
+  transition: transform 180ms var(--ease);
+}
+
+.faq-list details[open] summary::after {
+  transform: rotate(45deg);
+}
+
+.faq-list details p {
+  margin: 0 0 20px;
+  max-width: 58ch;
+  color: var(--muted);
+}
+
+/* Final full-bleed band */
+.final {
+  background: var(--final-bg);
+  color: var(--final-ink);
+  border-top: 1px solid var(--line);
+  padding: 80px 0;
+}
+
+.final-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+}
+
+.final h2 {
+  margin: 0 0 8px;
+  font-family: var(--f-display);
+  font-size: var(--t-h2);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.final p {
+  margin: 0;
+  color: var(--final-muted);
+}
+
+/* Footer */
+.footer {
+  background: var(--final-bg);
+  color: var(--final-muted);
+  border-top: 1px solid var(--line);
+  padding: 24px 0;
+  font-size: var(--t-sm);
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* Mobile sticky CTA */
+.mobile-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 35;
+  display: none;
+  padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+  background: color-mix(in srgb, var(--bg) 94%, transparent);
+  backdrop-filter: blur(12px);
+  border-top: 1px solid var(--line);
+  transform: translateY(100%);
+  transition: transform 220ms var(--ease);
+}
+
+.mobile-bar.visible { transform: translateY(0); }
+
+.mobile-bar .btn-primary {
+  width: 100%;
+  background: var(--cta-bg);
+  color: var(--cta-ink);
+}
+
+/* Lightbox */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: none;
+  place-items: center;
+  padding: 24px;
+  background: rgba(7, 16, 30, 0.86);
+}
+
+.lightbox.open { display: grid; }
+
+.lightbox-card {
+  position: relative;
+  width: min(440px, 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.lightbox-card img {
+  max-height: 78dvh;
+  width: auto;
+  border-radius: 16px;
+  border: 1px solid rgba(248, 250, 252, 0.2);
+}
+
+.lightbox-caption {
+  font-size: var(--t-sm);
+  color: var(--court-ink);
+  text-align: center;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: -14px;
+  right: -10px;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  border: 1px solid rgba(248, 250, 252, 0.24);
+  background: #0a1628;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+@media (max-width: 960px) {
+  .video-layout { grid-template-columns: minmax(0, 280px) minmax(0, 1fr); gap: 32px; }
+  .video-chapters { grid-template-columns: 1fr; }
+  .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .benefits { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .faq-layout { grid-template-columns: 1fr; gap: 28px; }
+}
+
+@media (max-width: 760px) {
+  .video-layout { grid-template-columns: 1fr; gap: 28px; }
+  .video-copy h2, .video-lead { text-align: center; margin-inline: auto; }
+  .video-actions { justify-content: center; }
+  .stage-surface {
+    grid-template-columns: 1fr;
+    padding: 22px 20px;
+    gap: 20px;
+    text-align: center;
+  }
+  .stage-meta p { margin-inline: auto; }
+  .three-steps { grid-template-columns: 1fr; }
+  .step { padding: 24px 0; border-bottom: 1px solid var(--line); }
+  .step + .step { padding-left: 0; border-left: 0; }
+}
+
+@media (max-width: 680px) {
+  .nav-link { display: none; }
+  .hero { padding: 96px 0 56px; }
+  .section { padding: 64px 0; }
+  .benefits { grid-template-columns: 1fr; }
+  .benefit { padding-right: 0; }
+  .mobile-bar { display: block; }
+  body { padding-bottom: 74px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<header class="top" id="siteHeader">
+  <div class="wrap nav">
+    <a class="brand" href="./" aria-label="Abrir Estadísticas">
+      <svg class="logo" viewBox="0 0 512 512" role="img" aria-label="Logo de Estadísticas">
+        <defs>
+          <linearGradient id="logo7b-inst-bg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#df2d3a"/><stop offset="55%" stop-color="#c4242f"/><stop offset="100%" stop-color="#7b1019"/></linearGradient>
+          <radialGradient id="logo7b-inst-glow" cx="50%" cy="22%" r="65%"><stop offset="0%" stop-color="#ff6b75" stop-opacity="0.34"/><stop offset="100%" stop-color="#7b1019" stop-opacity="0"/></radialGradient>
+          <linearGradient id="logo7b-inst-amber" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#fde047"/><stop offset="100%" stop-color="#f59e0b"/></linearGradient>
+        </defs>
+        <rect width="512" height="512" rx="112" fill="url(#logo7b-inst-bg)"/>
+        <rect width="512" height="512" rx="112" fill="url(#logo7b-inst-glow)"/>
+        <path d="M 74 426 A 182 182 0 0 1 438 426" fill="none" stroke="#ffffff" stroke-width="12" opacity="0.16"/>
+        <rect x="104" y="84" width="304" height="178" rx="28" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.82)" stroke-width="9"/>
+        <g fill="rgba(255,255,255,0.70)"><circle cx="126" cy="106" r="5"/><circle cx="386" cy="106" r="5"/><circle cx="126" cy="240" r="5"/><circle cx="386" cy="240" r="5"/></g>
+        <rect x="196" y="124" width="120" height="76" rx="12" fill="none" stroke="rgba(255,255,255,0.76)" stroke-width="8"/>
+        <path d="M 228 198 L 284 198 L 278 216 L 234 216 Z" fill="rgba(255,255,255,0.88)"/>
+        <g stroke="#ffffff" stroke-linecap="round" stroke-linejoin="round" fill="none">
+          <line x1="150" y1="238" x2="180" y2="398" stroke-width="13" opacity="0.70"/>
+          <line x1="362" y1="238" x2="332" y2="398" stroke-width="13" opacity="0.70"/>
+          <path d="M 162 272 L 256 336 L 350 272" stroke-width="9" opacity="0.40"/>
+          <path d="M 172 342 L 256 286 L 340 342" stroke-width="9" opacity="0.34"/>
+        </g>
+        <rect x="176" y="318" width="38" height="86" rx="12" fill="#ffffff" opacity="0.90"/>
+        <rect x="237" y="282" width="38" height="122" rx="12" fill="#ffffff" opacity="0.97"/>
+        <rect x="298" y="248" width="38" height="156" rx="12" fill="url(#logo7b-inst-amber)"/>
+        <rect x="128" y="210" width="256" height="28" rx="14" fill="#ffffff"/>
+      </svg>
+      <span class="brand-wordmark">Estadísticas</span>
+    </a>
+    <nav class="nav-actions" aria-label="Navegación">
+      <a class="nav-link" href="#video">Vídeo</a>
+      <a class="nav-link" href="#como-funciona">Cómo funciona</a>
+      <a class="nav-link" href="#funciones">Pantallas</a>
+      <a class="nav-link" href="#preguntas">Preguntas</a>
+      <button class="icon-btn" id="theme" type="button" aria-label="Cambiar tema">
+        <svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+        <svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+        </svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+  <section class="hero" id="hero">
+    <svg class="court-art" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <rect x="72" y="48" width="1296" height="804" fill="none" stroke="var(--hero-court-stroke)" stroke-width="1.5"/>
+      <line x1="720" y1="48" x2="720" y2="852" stroke="var(--hero-court-stroke)" stroke-width="1.5"/>
+      <circle cx="720" cy="450" r="118" fill="none" stroke="var(--hero-court-stroke)" stroke-width="1.5"/>
+      <path d="M72 150 H290 A260 260 0 0 1 290 750 H72" fill="none" stroke="var(--hero-court-stroke)" stroke-width="1.5"/>
+      <rect x="72" y="310" width="230" height="280" fill="none" stroke="var(--hero-court-stroke)" stroke-width="1.5"/>
+      <path d="M1368 150 H1150 A260 260 0 0 0 1150 750 H1368" fill="none" stroke="var(--hero-court-stroke)" stroke-width="1.5"/>
+      <rect x="1138" y="310" width="230" height="280" fill="none" stroke="var(--hero-court-stroke)" stroke-width="1.5"/>
+      <path d="M160 760 L440 690 L690 715 L960 610" fill="none" stroke="var(--hero-court-accent)" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="960" cy="610" r="5" fill="#18a985" opacity="0.8"/>
+    </svg>
+
+    <div class="wrap hero-inner">
+      <h1>Actas FBM y Directo en una sola app.</h1>
+      <p class="hero-lead">Importa el Excel oficial, registra robos, pérdidas y rebotes desde la banda y sigue la evolución del equipo sin conexión.</p>
+
+      <div class="cta-row">
+        <button class="btn-primary install-button" id="install" type="button">
+          <i aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 4v12M7 11l5 5 5-5M5 20h14"/>
+            </svg>
+          </i>
+          <b>Instalar gratis</b>
+        </button>
+        <a class="link-open" id="openApp" href="./?from=landing">Abrir en el navegador</a>
+        <a class="link-open" href="#video">Ver vídeo demo</a>
+      </div>
+
+      <div class="install-help" id="installHelp" role="status" aria-live="polite"></div>
+
+      <div class="stage" aria-label="Vista previa interactiva de la aplicación">
+        <div class="segmented" role="tablist" aria-label="Cambiar pantalla de vista previa">
+          <button class="preview-tab" type="button" role="tab" aria-selected="true" data-title="Resumen del equipo" data-preview="landing/equipo.webp" data-caption="Balance de victorias, medias de anotación y evolución del marcador partido a partido." data-alt="Panel de equipo con balance y evolución del marcador">Equipo</button>
+          <button class="preview-tab" type="button" role="tab" aria-selected="false" data-title="Directo en pista" data-preview="landing/directo.webp" data-caption="Botones amplios por cuarto para anotar robos, pérdidas, rebotes y mapas de tiro con un dedo." data-alt="Registro en directo de robos, pérdidas y rebotes">Directo</button>
+          <button class="preview-tab" type="button" role="tab" aria-selected="false" data-title="Ficha individual" data-preview="landing/jugadora.webp" data-caption="Cuotas de puntos, minutos jugados y gráfica individual de progresión en toda la temporada." data-alt="Ficha individual con cuotas y evolución partido a partido">Ficha</button>
+          <button class="preview-tab" type="button" role="tab" aria-selected="false" data-title="Enlaces privados" data-preview="landing/compartir.webp" data-caption="Comparte el equipo como Editor o Lector con enlaces revocables al instante y sin registro." data-alt="Opciones privadas para compartir como Editor o Lector">Compartir</button>
+        </div>
+
+        <div class="stage-surface">
+          <div class="device-frame" id="simFrame" title="Pulsa o desliza para cambiar de pantalla">
+            <div class="device-screen">
+              <img id="heroPreviewImg" src="landing/equipo.webp" width="780" height="1688" alt="Panel de equipo con balance y evolución del marcador">
+            </div>
+          </div>
+          <div class="stage-meta">
+            <h3 id="simTitle">Resumen del equipo</h3>
+            <p id="simCaption">Balance de victorias, medias de anotación y evolución del marcador partido a partido.</p>
+            <p class="stage-hint">Pulsa en la pantalla o usa las pestañas para recorrer las cuatro vistas.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="video">
+    <div class="wrap video-layout">
+      <div class="video-frame">
+        <div class="video-screen">
+          <video id="demoVideo" controls playsinline preload="metadata" poster="landing/demo-poster.webp" aria-label="Vídeo explicativo de Estadísticas FBM">
+            <source src="landing/demo.mp4" type="video/mp4">
+          </video>
+        </div>
+      </div>
+      <div class="video-copy">
+        <h2>Todas las funciones en un minuto.</h2>
+        <p class="video-lead">Recorre paso a paso cómo importar actas FBM, anotar el Directo sin cobertura, crear mapas de tiro y compartir el equipo.</p>
+        <div class="video-chapters" role="list" aria-label="Capítulos del vídeo">
+          <button class="chapter-btn" type="button" data-seek="0.04" aria-current="true"><span class="chapter-time">00:00</span><span class="chapter-title">Resumen del equipo</span></button>
+          <button class="chapter-btn" type="button" data-seek="7.07"><span class="chapter-time">00:07</span><span class="chapter-title">Importar actas Excel FBM</span></button>
+          <button class="chapter-btn" type="button" data-seek="15.06"><span class="chapter-time">00:15</span><span class="chapter-title">Panel, totales y cuartos</span></button>
+          <button class="chapter-btn" type="button" data-seek="22.51"><span class="chapter-time">00:22</span><span class="chapter-title">Directo en pista offline</span></button>
+          <button class="chapter-btn" type="button" data-seek="31.05"><span class="chapter-time">00:31</span><span class="chapter-title">Mapas de tiro y verificación</span></button>
+          <button class="chapter-btn" type="button" data-seek="38.77"><span class="chapter-time">00:38</span><span class="chapter-title">Ficha individual y cuotas</span></button>
+          <button class="chapter-btn" type="button" data-seek="46.81"><span class="chapter-time">00:46</span><span class="chapter-title">Varios equipos del club</span></button>
+          <button class="chapter-btn" type="button" data-seek="55.03"><span class="chapter-time">00:55</span><span class="chapter-title">Compartir Editor o Lector</span></button>
+        </div>
+        <div class="video-actions">
+          <a class="link-open" href="landing/demo.mp4" download="Estadisticas-FBM-demo.mp4">Descargar vídeo (MP4)</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="como-funciona">
+    <div class="wrap">
+      <h2>Del acta al banquillo en tres pasos.</h2>
+      <div class="three-steps">
+        <article class="step">
+          <span class="step-num">Paso 1</span>
+          <h3>Sube el acta FBM</h3>
+          <p>Carga el Excel oficial del partido en segundos y deja calculadas las medias y cuotas de tiro.</p>
+        </article>
+        <article class="step">
+          <span class="step-num">Paso 2</span>
+          <h3>Apunta el Directo</h3>
+          <p>Registra robos, pérdidas, rebotes y mapa de tiro desde la banda sin depender de cobertura.</p>
+        </article>
+        <article class="step">
+          <span class="step-num">Paso 3</span>
+          <h3>Comparte con tu cuerpo técnico</h3>
+          <p>Envía un enlace privado de Editor o Lector para mantener el seguimiento sincronizado.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="funciones">
+    <div class="wrap">
+      <h2>Cuatro vistas para todo el partido.</h2>
+      <div class="gallery">
+        <article class="shot">
+          <button class="shot-trigger" type="button" data-zoom="landing/equipo.webp" data-caption="Equipo: balance, medias y evolución del marcador">
+            <div class="shot-frame">
+              <img loading="lazy" src="landing/equipo.webp" width="780" height="1688" alt="Resumen de equipo con balance y evolución de marcador">
+            </div>
+          </button>
+          <div class="shot-body">
+            <h3>Equipo</h3>
+            <p>Balance y evolución de marcador.</p>
+          </div>
+        </article>
+        <article class="shot">
+          <button class="shot-trigger" type="button" data-zoom="landing/directo.webp" data-caption="Directo: botones táctiles por cuarto en pista">
+            <div class="shot-frame">
+              <img loading="lazy" src="landing/directo.webp" width="780" height="1688" alt="Pantalla táctil de Directo para pista">
+            </div>
+          </button>
+          <div class="shot-body">
+            <h3>Directo</h3>
+            <p>Contadores táctiles por cuarto.</p>
+          </div>
+        </article>
+        <article class="shot">
+          <button class="shot-trigger" type="button" data-zoom="landing/jugadora.webp" data-caption="Ficha individual: cuotas y evolución partido a partido">
+            <div class="shot-frame">
+              <img loading="lazy" src="landing/jugadora.webp" width="780" height="1688" alt="Ficha individual con cuotas y gráfica de evolución">
+            </div>
+          </button>
+          <div class="shot-body">
+            <h3>Jugadores</h3>
+            <p>Cuotas, minutos y progresión.</p>
+          </div>
+        </article>
+        <article class="shot">
+          <button class="shot-trigger" type="button" data-zoom="landing/compartir.webp" data-caption="Compartir: enlaces privados de Editor o Lector">
+            <div class="shot-frame">
+              <img loading="lazy" src="landing/compartir.webp" width="780" height="1688" alt="Opciones para compartir equipo como Editor o Lector">
+            </div>
+          </button>
+          <div class="shot-body">
+            <h3>Compartir</h3>
+            <p>Acceso de Editor o Lector.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="wrap">
+      <h2>Pensada para pabellones sin cobertura.</h2>
+      <div class="benefits">
+        <article class="benefit">
+          <svg class="benefit-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></svg>
+          <div>
+            <h3>Acta y Directo unidos</h3>
+            <p>Combina el Excel oficial y tus eventos en pista sin sobrescribir datos.</p>
+          </div>
+        </article>
+        <article class="benefit">
+          <svg class="benefit-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>
+          <div>
+            <h3>Mapas de tiro</h3>
+            <p>Registra lanzamientos en ataque y defensa con un toque sobre la pista.</p>
+          </div>
+        </article>
+        <article class="benefit">
+          <svg class="benefit-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>
+          <div>
+            <h3>Varios equipos</h3>
+            <p>Cambia de equipo en un toque con datos e historial aislados.</p>
+          </div>
+        </article>
+        <article class="benefit">
+          <svg class="benefit-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+          <div>
+            <h3>Privacidad local</h3>
+            <p>Tus estadísticas viven en tu dispositivo sin cuentas ni rastreadores.</p>
+          </div>
+        </article>
+        <article class="benefit">
+          <svg class="benefit-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8.82a15 15 0 0 1 20 0M5 12.86a10 10 0 0 1 14 0M8.5 16.43a5 5 0 0 1 7 0M12 20h.01"/></svg>
+          <div>
+            <h3>Trabajo sin red</h3>
+            <p>Funciona instalada como aplicación en cualquier pabellón sin cobertura.</p>
+          </div>
+        </article>
+        <article class="benefit">
+          <svg class="benefit-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <div>
+            <h3>Enlaces revocables</h3>
+            <p>Invita a ayudantes como Editores o a familias como Lectores.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="preguntas">
+    <div class="wrap faq-layout">
+      <h2>Preguntas frecuentes.</h2>
+      <div class="faq-list">
+        <details>
+          <summary>¿Cómo la instalo en iPhone o iPad?</summary>
+          <p>Abre esta web en Safari, pulsa Compartir y elige «Añadir a pantalla de inicio».</p>
+        </details>
+        <details>
+          <summary>¿Qué hago si abrí el enlace desde WhatsApp o Instagram?</summary>
+          <p>Pulsa el menú superior, elige «Abrir en Chrome» o «Abrir en Safari» y después toca Instalar gratis.</p>
+        </details>
+        <details>
+          <summary>¿Es gratis y privada?</summary>
+          <p>Sí, es gratis, sin registro ni anuncios. Tus datos se guardan en tu dispositivo y solo se sincronizan si creas un enlace privado.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="final">
+    <div class="wrap final-inner">
+      <div>
+        <h2>Lista para el próximo partido.</h2>
+        <p>Instálala en tu móvil o pruébala directamente en el navegador.</p>
+      </div>
+      <button class="btn-primary install-button" id="installBottom" type="button">
+        <i aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 4v12M7 11l5 5 5-5M5 20h14"/>
+          </svg>
+        </i>
+        <b>Instalar gratis</b>
+      </button>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <span>Estadísticas v12.3 · Baloncesto</span>
+    <span>Gratis y sin rastreadores</span>
+  </div>
+</footer>
+
+<div class="mobile-bar">
+  <button class="btn-primary install-button" id="installSticky" type="button">
+    <i aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 4v12M7 11l5 5 5-5M5 20h14"/>
+      </svg>
+    </i>
+    <b>Instalar gratis</b>
+  </button>
+</div>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Captura ampliada">
+  <div class="lightbox-card">
+    <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Cerrar captura">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <path d="M18 6L6 18M6 6l12 12"/>
+      </svg>
+    </button>
+    <img id="lightboxImg" src="landing/equipo.webp" alt="">
+    <span class="lightbox-caption" id="lightboxCaption"></span>
+  </div>
+</div>
+
+<script>
+'use strict';
+
+let installPrompt = null;
+let installed = false;
+const buttons = [...document.querySelectorAll('.install-button')];
+const help = document.getElementById('installHelp');
+const ua = navigator.userAgent || '';
+const isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const isFirefox = /Firefox/i.test(ua);
+const inApp = /(Instagram|FBAN|FBAV|FB_IAB|Line\/|WhatsApp|TikTok|musical_ly|Bytedance|LinkedInApp|Twitter|Snapchat|Pinterest|GSA\/|; wv\))/i.test(ua);
+const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+
+const DOWNLOAD_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></svg>';
+const OPEN_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg>';
+
+function setButtons(label, icon = '↓') {
+  const svg = (icon === '↗' || label.includes('Abrir')) ? OPEN_SVG : DOWNLOAD_SVG;
+  buttons.forEach(button => {
+    button.querySelector('b').textContent = label;
+    button.querySelector('i').innerHTML = svg;
+  });
+}
+
+function showHelp(kind) {
+  let html = '';
+  if (kind === 'ios') {
+    html = '<strong>En Safari: Compartir y Añadir a pantalla de inicio</strong>' +
+      '<div class="install-help-steps">' +
+      '<span class="install-help-step"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M8 7l4-4 4 4M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg> Compartir</span>' +
+      '<span>→</span>' +
+      '<span class="install-help-step"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/></svg> Añadir a inicio</span>' +
+      '</div><span class="install-help-note">Apple exige confirmar este paso desde Safari.</span>';
+  } else if (kind === 'inapp') {
+    html = '<strong>Abre esta página en Chrome o Safari</strong>' +
+      '<div class="install-help-steps">' +
+      '<span class="install-help-step">Menú ⋮</span><span>→</span>' +
+      '<span class="install-help-step">Abrir en navegador</span>' +
+      '</div><span class="install-help-note">El navegador interno bloquea la instalación directa.</span>';
+  } else if (kind === 'firefox') {
+    html = '<strong>Abre el menú de tu navegador</strong>' +
+      '<span class="install-help-note">Busca «Instalar» o «Añadir a pantalla de inicio». Si no aparece, ábrela en Chrome o Edge.</span>';
+  } else {
+    html = '<strong>Menú del navegador e Instalar aplicación</strong>' +
+      '<div class="install-help-steps">' +
+      '<span class="install-help-step">Menú ⋮</span><span>→</span>' +
+      '<span class="install-help-step">Instalar app</span>' +
+      '</div><span class="install-help-note">Confirma la instalación desde el menú del navegador.</span>';
+  }
+  help.innerHTML = html;
+  help.classList.add('show');
+  help.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth', block: 'nearest' });
+}
+
+async function install() {
+  if (standalone || installed) {
+    location.href = './?from=installed';
+    return;
+  }
+  if (installPrompt) {
+    installPrompt.prompt();
+    const choice = await installPrompt.userChoice;
+    installPrompt = null;
+    if (choice?.outcome === 'accepted') {
+      installed = true;
+      setButtons('Abrir app', '↗');
+    }
+    return;
+  }
+  showHelp(inApp ? 'inapp' : isIOS ? 'ios' : isFirefox ? 'firefox' : 'menu');
+}
+
+window.addEventListener('beforeinstallprompt', event => {
+  event.preventDefault();
+  installPrompt = event;
+  setButtons('Instalar gratis', '↓');
+  help.classList.remove('show');
+});
+
+window.addEventListener('appinstalled', () => {
+  installed = true;
+  installPrompt = null;
+  setButtons('Abrir app', '↗');
+  help.classList.remove('show');
+});
+
+buttons.forEach(button => button.addEventListener('click', install));
+if (standalone) {
+  installed = true;
+  setButtons('Abrir app', '↗');
+}
+
+document.getElementById('theme').addEventListener('click', () => {
+  const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  document.documentElement.dataset.theme = next;
+  localStorage.setItem('estadisticas_landing_theme', next);
+  document.querySelector('meta[name="theme-color"]').content = next === 'dark' ? '#07101e' : '#edf2f8';
+});
+
+// Interactive Hero Stage (segmented tabs + keyboard + tap + swipe)
+const previewImg = document.getElementById('heroPreviewImg');
+const simTitle = document.getElementById('simTitle');
+const simCaption = document.getElementById('simCaption');
+const simFrame = document.getElementById('simFrame');
+const previewTabs = [...document.querySelectorAll('.preview-tab')];
+let currentTab = 0;
+
+function selectTab(index) {
+  currentTab = (index + previewTabs.length) % previewTabs.length;
+  const tab = previewTabs[currentTab];
+  previewTabs.forEach((t, i) => t.setAttribute('aria-selected', i === currentTab ? 'true' : 'false'));
+  simTitle.textContent = tab.dataset.title || '';
+  simCaption.textContent = tab.dataset.caption || '';
+  previewImg.classList.add('switching');
+  setTimeout(() => {
+    previewImg.src = tab.dataset.preview;
+    previewImg.alt = tab.dataset.alt || '';
+    previewImg.classList.remove('switching');
+  }, 90);
+}
+
+previewTabs.forEach((tab, idx) => {
+  tab.addEventListener('click', () => selectTab(idx));
+  tab.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); selectTab(idx + 1); previewTabs[currentTab].focus(); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); selectTab(idx - 1); previewTabs[currentTab].focus(); }
+  });
+});
+
+let touchStartX = 0;
+simFrame.addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].clientX; }, { passive: true });
+simFrame.addEventListener('touchend', e => {
+  const dx = e.changedTouches[0].clientX - touchStartX;
+  if (Math.abs(dx) > 36) selectTab(currentTab + (dx < 0 ? 1 : -1));
+}, { passive: true });
+simFrame.addEventListener('click', () => selectTab(currentTab + 1));
+
+// Lightbox
+const lightbox = document.getElementById('lightbox');
+const lightboxImg = document.getElementById('lightboxImg');
+const lightboxCaption = document.getElementById('lightboxCaption');
+const lightboxClose = document.getElementById('lightboxClose');
+let lastFocus = null;
+
+function closeLightbox() {
+  lightbox.classList.remove('open');
+  if (lastFocus) lastFocus.focus();
+}
+
+document.querySelectorAll('[data-zoom]').forEach(trigger => {
+  trigger.addEventListener('click', () => {
+    lastFocus = trigger;
+    lightboxImg.src = trigger.dataset.zoom;
+    lightboxImg.alt = trigger.dataset.caption || '';
+    lightboxCaption.textContent = trigger.dataset.caption || '';
+    lightbox.classList.add('open');
+    lightboxClose.focus();
+  });
+});
+
+lightboxClose.addEventListener('click', closeLightbox);
+lightbox.addEventListener('click', event => { if (event.target === lightbox) closeLightbox(); });
+document.addEventListener('keydown', event => { if (event.key === 'Escape' && lightbox.classList.contains('open')) closeLightbox(); });
+
+// Header scrolled state + mobile sticky CTA
+const siteHeader = document.getElementById('siteHeader');
+const heroEl = document.getElementById('hero');
+const heroInstallBtn = document.getElementById('install');
+const mobileBar = document.querySelector('.mobile-bar');
+
+function updateHeader() {
+  if (!heroEl || !siteHeader) return;
+  const pastHero = heroEl.getBoundingClientRect().bottom <= 64;
+  const inHeroScroll = !pastHero && window.scrollY > 24;
+  siteHeader.classList.toggle('scrolled', pastHero);
+  siteHeader.classList.toggle('hero-scrolled', inHeroScroll);
+}
+
+window.addEventListener('scroll', updateHeader, { passive: true });
+updateHeader();
+
+if ('IntersectionObserver' in window && heroInstallBtn && mobileBar) {
+  new IntersectionObserver(entries => {
+    const out = !entries[0].isIntersecting && entries[0].boundingClientRect.top < 0;
+    mobileBar.classList.toggle('visible', out);
+  }, { threshold: 0 }).observe(heroInstallBtn);
+}
+
+// Demo video chapters
+const demoVideo = document.getElementById('demoVideo');
+const chapterBtns = [...document.querySelectorAll('.chapter-btn[data-seek]')];
+if (demoVideo && chapterBtns.length) {
+  const setActiveChapter = activeBtn => {
+    chapterBtns.forEach(btn => {
+      if (btn === activeBtn) btn.setAttribute('aria-current', 'true');
+      else btn.removeAttribute('aria-current');
+    });
+  };
+  chapterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const t = parseFloat(btn.dataset.seek || '0');
+      if (Number.isFinite(t)) {
+        demoVideo.currentTime = t;
+        demoVideo.play().catch(() => {});
+        setActiveChapter(btn);
+      }
+    });
+  });
+  demoVideo.addEventListener('timeupdate', () => {
+    const t = demoVideo.currentTime;
+    let match = chapterBtns[0];
+    for (const btn of chapterBtns) {
+      if (t + 0.15 >= parseFloat(btn.dataset.seek || '0')) match = btn;
+    }
+    setActiveChapter(match);
+  });
+}
+
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('./sw.js?v=12.3', { updateViaCache: 'none' }).catch(() => {});
+}
+
+window.__INSTALL_LANDING__ = {
+  install,
+  getPrompt: () => installPrompt,
+  showHelp,
+  setButtons,
+  simulateInstalled: () => {
+    installed = true;
+    setButtons('Abrir app', '↗');
+  }
+};
+</script>
+</body>
+</html>
