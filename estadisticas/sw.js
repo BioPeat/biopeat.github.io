@@ -1,6 +1,6 @@
-const CACHE='estadisticas-v12.3-20261209';
-const CORE=['./','./index.html','./styles.css?v=12.3','./app.js?v=12.3','./config.js?v=12.3','./manifest.json?v=12.3','./assets/jszip.min.js'];
-const OPTIONAL=['./instalar.html','./landing/equipo.webp','./landing/directo.webp','./landing/jugadora.webp','./landing/compartir.webp','./assets/icon-192.png','./assets/icon-512.png','./assets/icon-maskable-512.png'];
+const CACHE='estadisticas-v12.3-20261209r2';
+const CORE=['./','./index.html','./styles.css?v=12.3','./app.js?v=12.3','./config.js?v=12.3','./manifest.json?v=12.4','./assets/jszip.min.js'];
+const OPTIONAL=['./instalar.html','./landing/equipo.webp','./landing/directo.webp','./landing/jugadora.webp','./landing/compartir.webp','./assets/icon-192.png?v=12.4','./assets/icon-512.png?v=12.4','./assets/icon-maskable-512.png?v=12.4'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(async cache=>{await cache.addAll(CORE);for(const asset of OPTIONAL){try{await cache.add(asset)}catch(error){console.warn('Recurso opcional no cacheado',asset)}}}).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith('estadisticas-')&&key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
 self.addEventListener('message',event=>{if(event.data==='SKIP_WAITING')self.skipWaiting()});
