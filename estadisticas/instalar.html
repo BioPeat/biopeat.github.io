@@ -6,20 +6,20 @@
 <meta name="theme-color" content="#edf2f8">
 <meta name="description" content="Instala gratis Estadísticas para baloncesto: importa actas FBM, apunta el Directo y entiende el rendimiento del equipo.">
 <meta name="robots" content="index,follow">
-<link rel="canonical" href="https://estadisticas-fbm.pages.dev/instalar.html">
+<link rel="canonical" href="https://biopeat.github.io/estadisticas/instalar">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES">
 <meta property="og:site_name" content="Estadísticas">
 <meta property="og:title" content="Estadísticas · Actas FBM y Directo en una sola app">
 <meta property="og:description" content="Importa actas FBM, apunta el Directo en pista y analiza tu equipo al instante. Gratis y privada.">
-<meta property="og:url" content="https://estadisticas-fbm.pages.dev/instalar.html">
-<meta property="og:image" content="https://estadisticas-fbm.pages.dev/landing/equipo.webp">
+<meta property="og:url" content="https://biopeat.github.io/estadisticas/instalar">
+<meta property="og:image" content="https://biopeat.github.io/estadisticas/landing/equipo.webp">
 <meta property="og:image:width" content="780">
 <meta property="og:image:height" content="1688">
 <meta property="og:image:alt" content="Panel móvil de Estadísticas para baloncesto">
 <meta name="twitter:card" content="summary_large_image">
 <title>Estadísticas · Instalar gratis</title>
-<link rel="manifest" href="manifest.json?v=12.3">
+<link rel="manifest" href="manifest.json?v=12.6">
 <link rel="icon" href="assets/icon-192.png?v=12.4">
 <link rel="apple-touch-icon" href="assets/icon-192.png?v=12.4">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1312,9 +1312,17 @@ const buttons = [...document.querySelectorAll('.install-button')];
 const help = document.getElementById('installHelp');
 const ua = navigator.userAgent || '';
 const isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const isAndroid = /Android/i.test(ua);
+const isChromeIOS = /CriOS|FxiOS|EdgiOS/i.test(ua);
 const isFirefox = /Firefox/i.test(ua);
-const inApp = /(Instagram|FBAN|FBAV|FB_IAB|Line\/|WhatsApp|TikTok|musical_ly|Bytedance|LinkedInApp|Twitter|Snapchat|Pinterest|GSA\/|; wv\))/i.test(ua);
+const inApp = /(Instagram|FBAN|FBAV|FB_IAB|Line\/|WhatsApp|Telegram|TikTok|musical_ly|Bytedance|LinkedInApp|Twitter|Snapchat|Pinterest|GSA\/|; wv\))/i.test(ua);
 const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+
+function chromeIntentUrl() {
+  const target = `${location.host}${location.pathname}${location.search}`;
+  const scheme = location.protocol === 'http:' ? 'http' : 'https';
+  return `intent://${target}#Intent;scheme=${scheme};package=com.android.chrome;S.browser_fallback_url=${encodeURIComponent(location.href)};end`;
+}
 
 const DOWNLOAD_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></svg>';
 const OPEN_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg>';
@@ -1330,27 +1338,32 @@ function setButtons(label, icon = '↓') {
 function showHelp(kind) {
   let html = '';
   if (kind === 'ios') {
+    const extra = (inApp || isChromeIOS) ? '<span class="install-help-note">Si estás en WhatsApp, Google o Chrome en iPhone, pulsa primero «Abrir en Safari».</span>' : '<span class="install-help-note">Apple exige confirmar este paso desde Safari para instalarla como app.</span>';
     html = '<strong>En Safari: Compartir y Añadir a pantalla de inicio</strong>' +
       '<div class="install-help-steps">' +
       '<span class="install-help-step"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M8 7l4-4 4 4M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg> Compartir</span>' +
       '<span>→</span>' +
-      '<span class="install-help-step"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/></svg> Añadir a inicio</span>' +
-      '</div><span class="install-help-note">Apple exige confirmar este paso desde Safari.</span>';
+      '<span class="install-help-step"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/></svg> Añadir a inicio</span>' +
+      '</div>' + extra;
   } else if (kind === 'inapp') {
+    const chromeAction = isAndroid ? `<div style="margin:8px 0"><a class="btn-primary" style="display:inline-flex;padding:10px 16px;font-size:.9rem;text-decoration:none" href="${chromeIntentUrl()}">Abrir en Chrome para instalar</a></div>` : '';
     html = '<strong>Abre esta página en Chrome o Safari</strong>' +
+      chromeAction +
       '<div class="install-help-steps">' +
       '<span class="install-help-step">Menú ⋮</span><span>→</span>' +
       '<span class="install-help-step">Abrir en navegador</span>' +
-      '</div><span class="install-help-note">El navegador interno bloquea la instalación directa.</span>';
+      '</div><span class="install-help-note">El navegador interno bloquea la instalación como app. Al abrirla en Chrome o Safari podrás instalarla directamente.</span>';
   } else if (kind === 'firefox') {
+    const chromeAction = isAndroid ? `<div style="margin:8px 0"><a class="btn-primary" style="display:inline-flex;padding:10px 16px;font-size:.9rem;text-decoration:none" href="${chromeIntentUrl()}">Abrir en Chrome para instalar</a></div>` : '';
     html = '<strong>Abre el menú de tu navegador</strong>' +
-      '<span class="install-help-note">Busca «Instalar» o «Añadir a pantalla de inicio». Si no aparece, ábrela en Chrome o Edge.</span>';
+      chromeAction +
+      '<span class="install-help-note">Busca «Instalar» o «Añadir a pantalla de inicio». Para instalarla como app completa en Android, ábrela en Chrome o Brave.</span>';
   } else {
     html = '<strong>Menú del navegador e Instalar aplicación</strong>' +
       '<div class="install-help-steps">' +
       '<span class="install-help-step">Menú ⋮</span><span>→</span>' +
-      '<span class="install-help-step">Instalar app</span>' +
-      '</div><span class="install-help-note">Confirma la instalación desde el menú del navegador.</span>';
+      '<span class="install-help-step">Instalar aplicación</span>' +
+      '</div><span class="install-help-note">Elige «Instalar aplicación» (no «Crear acceso directo») para que los enlaces de equipo se abran dentro de la app.</span>';
   }
   help.innerHTML = html;
   help.classList.add('show');
@@ -1372,7 +1385,12 @@ async function install() {
     }
     return;
   }
-  showHelp(inApp ? 'inapp' : isIOS ? 'ios' : isFirefox ? 'firefox' : 'menu');
+  if (inApp && isAndroid) {
+    showHelp('inapp');
+    try { location.href = chromeIntentUrl(); } catch (_) {}
+    return;
+  }
+  showHelp(isIOS ? 'ios' : inApp ? 'inapp' : isFirefox ? 'firefox' : 'menu');
 }
 
 window.addEventListener('beforeinstallprompt', event => {
@@ -1522,7 +1540,15 @@ if (demoVideo && chapterBtns.length) {
 }
 
 if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('./sw.js?v=12.3', { updateViaCache: 'none' }).catch(() => {});
+  navigator.serviceWorker.register('./sw.js?v=12.3', { scope: './', updateViaCache: 'none' }).catch(() => {});
+}
+if (!standalone && typeof navigator.getInstalledRelatedApps === 'function') {
+  navigator.getInstalledRelatedApps().then(apps => {
+    if (Array.isArray(apps) && apps.length) {
+      installed = true;
+      setButtons('Abrir app', '↗');
+    }
+  }).catch(() => {});
 }
 
 window.__INSTALL_LANDING__ = {

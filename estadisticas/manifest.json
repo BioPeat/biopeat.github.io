@@ -1,10 +1,16 @@
 {
+  "id": "/estadisticas/",
   "name": "Estadísticas · Multiequipo",
   "short_name": "Estadísticas",
   "description": "Estadísticas v12.3 · equipos privados y estadísticas de baloncesto",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "launch_handler": {
+    "client_mode": ["focus-existing", "auto"]
+  },
+  "handle_links": "preferred",
   "orientation": "any",
   "background_color": "#b53b43",
   "theme_color": "#141b25",
