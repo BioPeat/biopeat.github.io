@@ -9,14 +9,10 @@
 <meta property="og:title" content="Estadísticas · Actas FBM y Directo en una sola app">
 <meta property="og:description" content="Estadísticas de equipo, ficha individual y Directo desde el banquillo. Instala gratis en Android, iPhone u ordenador.">
 <meta property="og:image" content="landing/equipo.webp">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
 <link rel="manifest" href="manifest.json?v=12.6">
 <link rel="icon" type="image/png" href="assets/icon-192.png?v=12.4">
 <link rel="apple-touch-icon" href="assets/icon-192.png?v=12.4">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
 <script>
 (function(){
   try{
@@ -101,9 +97,11 @@ header.top{
   transition:background-color .2s var(--ease),border-color .2s var(--ease),backdrop-filter .2s var(--ease);
 }
 header.top.scrolled{
-  background:var(--nav-bg);border-bottom-color:var(--line);
-  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  background:var(--bg);border-bottom-color:var(--line);
 }
+main>section+section{content-visibility:auto;contain-intrinsic-size:1px 420px}
+.gs-reveal{transition:transform .38s var(--ease)}
+.gs-reveal.in{transform:none}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:12px;height:62px}
 .brand{display:inline-flex;align-items:center;gap:9px;font-family:var(--font-display);font-weight:700;font-size:1.15rem;letter-spacing:-.025em}
 .brand .logo{width:32px;height:32px;border-radius:8px;display:block;flex:none}
@@ -361,7 +359,7 @@ footer{padding:28px 0 40px;border-top:1px solid var(--line);font-size:var(--t-sm
 
 /* Lightbox */
 .lightbox{
-  position:fixed;inset:0;z-index:120;background:rgba(12,13,16,.93);backdrop-filter:blur(6px);
+  position:fixed;inset:0;z-index:120;background:rgba(12,13,16,.94);
   display:grid;place-items:center;padding:20px;
 }
 .lightbox[hidden]{display:none!important}
@@ -688,6 +686,7 @@ function setButtons(label, ico){
   });
 }
 
+function escAttr(s){return String(s||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
 function chromeIntentUrl(){
   const clean = location.href.replace(/^https?:\/\//i, '');
   return 'intent://' + clean + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(location.href) + ';end';
@@ -719,7 +718,7 @@ async function install(){
     showHelp(
       'Ábrela en Chrome para instalar',
       '<li>Si no se abre automáticamente, toca el menú <span class="kbd-ico">⋮</span> arriba a la derecha.</li><li>Elige <strong>Abrir en Chrome</strong> y pulsa <strong>Instalar gratis</strong>.</li>',
-      '<a class="help-link" href="' + chromeIntentUrl() + '">Intentar abrir en Chrome ahora</a>'
+      '<a class="help-link" href="' + escAttr(chromeIntentUrl()) + '">Intentar abrir en Chrome ahora</a>'
     );
     try { location.href = chromeIntentUrl(); } catch (e) {}
     return;
@@ -923,17 +922,13 @@ if (demoVideo && chapterBtns.length) {
   });
 }
 
-// Progressive GSAP animations (hero stays 100% visible at frame 0)
-window.addEventListener('load', () => {
-  if (!window.gsap || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  if (window.ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
-  gsap.from('.scoreboard', { y: 12, duration: 0.48, ease: 'power3.out', clearProps: 'transform' });
-  if (window.ScrollTrigger) {
-    gsap.utils.toArray('.gs-reveal').forEach(el => {
-      gsap.from(el, { y: 18, duration: 0.45, ease: 'power2.out', clearProps: 'transform', scrollTrigger: { trigger: el, start: 'top 90%', once: true } });
-    });
-  }
-});
+// Progressive zero-dependency reveal animations (hero stays 100% visible at frame 0)
+if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const io = new IntersectionObserver(entries => {
+    for (const en of entries) if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+  }, { rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.gs-reveal').forEach(el => io.observe(el));
+}
 
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('./sw.js?v=12.3', { scope: './', updateViaCache: 'none' }).catch(() => {});
