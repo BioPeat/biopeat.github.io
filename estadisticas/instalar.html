@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Estadísticas · Instala la app de baloncesto FBM y Directo</title>
 <meta name="description" content="Sube actas de la FBM, apunta el Directo desde el banquillo y comparte el resumen del partido. Gratis, privada y funciona sin cobertura en el pabellón.">
-<meta name="theme-color" content="#f8f6f2">
+<meta name="theme-color" content="#f7f4ee">
 <meta property="og:title" content="Estadísticas · Actas FBM y Directo en una sola app">
 <meta property="og:description" content="Estadísticas de equipo, ficha individual y Directo desde el banquillo. Instala gratis en Android, iPhone u ordenador.">
 <meta property="og:image" content="landing/equipo.webp">
@@ -15,411 +15,361 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
 <script>
 (function(){
   try{
     var t=localStorage.getItem('estadisticas_landing_theme');
-    if(t==='dark'||(!t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)){
-      document.documentElement.setAttribute('data-theme','dark');
-    }
+    if(t==='dark') document.documentElement.setAttribute('data-theme','dark');
   }catch(e){}
 })();
 </script>
 <style>
 :root{
-  --bg:#f8f6f2;
-  --bg-alt:#f1ede6;
+  --bg:#f7f4ee;
+  --bg-alt:#eee9df;
   --surface:#ffffff;
-  --surface-2:#f4f0e9;
-  --line:rgba(21,19,17,.10);
-  --line-strong:rgba(21,19,17,.20);
-  --ink:#151311;
-  --ink-2:#46403a;
-  --muted:#5e5750;
+  --surface-2:#f4f0e8;
+  --board-bg:#14161c;
+  --board-surface:#1d2029;
+  --board-ink:#f6f4ef;
+  --board-muted:#a4a8b4;
+  --line:rgba(20,22,28,.10);
+  --line-strong:rgba(20,22,28,.20);
+  --ink:#14161c;
+  --ink-2:#464852;
+  --muted:#5e606b;
   --brand:#b53b43;
-  --brand-hover:#9c2e36;
-  --brand-soft:rgba(181,59,67,.10);
+  --brand-text:#9e2a33;
+  --brand-hover:#9a2d35;
+  --brand-soft:rgba(181,59,67,.11);
   --brand-ink:#ffffff;
-  --ok:#0f766e;
-  --nav-bg:rgba(248,246,242,.86);
-  --phone-bezel:#d8d0c5;
-  --court-line:rgba(181,59,67,.11);
+  --ok:#10b981;
+  --warn:#f59e0b;
+  --nav-bg:rgba(247,244,238,.88);
   --font-display:'Space Grotesk',system-ui,-apple-system,sans-serif;
   --font-body:'Inter',system-ui,-apple-system,sans-serif;
-  --t-h2:clamp(1.75rem,3.3vw,2.55rem);
+  --t-h2:clamp(1.65rem,3.4vw,2.6rem);
   --t-body:1rem;
   --t-sm:0.875rem;
   --ease:cubic-bezier(0.22,1,0.36,1);
-  --r:16px;
+  --spring:cubic-bezier(0.34,1.56,0.64,1);
+  --r:18px;
 }
 html[data-theme="dark"]{
-  --bg:#0e0f12;
-  --bg-alt:#14161b;
-  --surface:#1a1d24;
-  --surface-2:#222630;
-  --line:rgba(245,243,239,.10);
-  --line-strong:rgba(245,243,239,.20);
-  --ink:#f5f3ef;
-  --ink-2:#c7c3bc;
-  --muted:#9a958d;
+  --bg:#0d0e12;
+  --bg-alt:#14161c;
+  --surface:#1a1d25;
+  --surface-2:#222631;
+  --board-bg:#171a22;
+  --board-surface:#222633;
+  --line:rgba(246,244,239,.10);
+  --line-strong:rgba(246,244,239,.20);
+  --ink:#f6f4ef;
+  --ink-2:#c7c5bf;
+  --muted:#9b9ea8;
   --brand:#e04c57;
+  --brand-text:#ff6e79;
   --brand-hover:#c83a45;
-  --brand-soft:rgba(224,76,87,.14);
-  --brand-ink:#ffffff;
-  --ok:#34d399;
-  --nav-bg:rgba(14,15,18,.84);
-  --phone-bezel:#2f3442;
-  --court-line:rgba(224,76,87,.14);
+  --brand-soft:rgba(224,76,87,.15);
+  --nav-bg:rgba(13,14,18,.86);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{
-  margin:0;
-  background:var(--bg);
-  color:var(--ink);
-  font-family:var(--font-body);
-  font-size:var(--t-body);
-  line-height:1.6;
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:var(--font-body);font-size:var(--t-body);line-height:1.58;
   overflow-x:clip;
+  padding-bottom:92px;
   transition:background-color .22s var(--ease),color .22s var(--ease);
 }
+@media(min-width:769px){body{padding-bottom:0}}
+section[id],#installHelp{scroll-margin-top:76px}
 a{color:inherit;text-decoration:none}
-button{font-family:inherit;color:inherit;cursor:pointer}
+button{font-family:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .num{font-variant-numeric:tabular-nums}
-.skip{
-  position:absolute;left:-9999px;top:0;z-index:200;
-  background:var(--brand);color:var(--brand-ink);padding:10px 16px;font-weight:700;border-radius:0 0 10px 0;
-}
+.skip{position:absolute;left:-9999px;top:0;z-index:200;background:var(--brand);color:var(--brand-ink);padding:10px 16px;font-weight:700}
 .skip:focus{left:0}
-.wrap{width:min(1140px,100%);margin:0 auto;padding:0 24px}
+.wrap{width:min(1140px,100%);margin:0 auto;padding:0 20px}
+@media(min-width:769px){.wrap{padding:0 28px}}
 
 /* Header */
 header.top{
   position:fixed;inset:0 0 auto 0;z-index:80;
   border-bottom:1px solid transparent;
-  transition:background-color .22s var(--ease),border-color .22s var(--ease),backdrop-filter .22s var(--ease);
+  transition:background-color .2s var(--ease),border-color .2s var(--ease),backdrop-filter .2s var(--ease);
 }
 header.top.scrolled{
-  background:var(--nav-bg);
-  border-bottom-color:var(--line);
-  backdrop-filter:blur(14px);
-  -webkit-backdrop-filter:blur(14px);
+  background:var(--nav-bg);border-bottom-color:var(--line);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
 }
-.nav{
-  display:flex;align-items:center;justify-content:space-between;gap:16px;
-  height:68px;
-}
-.brand{
-  display:inline-flex;align-items:center;gap:10px;
-  font-family:var(--font-display);font-weight:700;font-size:1.18rem;letter-spacing:-.025em;
-}
-.brand .logo{width:34px;height:34px;border-radius:9px;display:block;flex:none}
-.nav-actions{display:flex;align-items:center;gap:22px}
-.nav-link{
-  font-size:var(--t-sm);font-weight:500;color:var(--ink-2);
-  transition:color .18s var(--ease);
-}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;height:62px}
+.brand{display:inline-flex;align-items:center;gap:9px;font-family:var(--font-display);font-weight:700;font-size:1.15rem;letter-spacing:-.025em}
+.brand .logo{width:32px;height:32px;border-radius:8px;display:block;flex:none}
+.nav-actions{display:flex;align-items:center;gap:20px}
+.nav-link{display:none;font-size:var(--t-sm);font-weight:500;color:var(--ink-2);transition:color .18s var(--ease)}
+@media(min-width:769px){.nav-link{display:inline}}
 .nav-link:hover{color:var(--ink)}
-.icon-btn{
-  width:38px;height:38px;border-radius:999px;border:1px solid var(--line);
-  background:var(--surface);color:var(--ink);display:grid;place-items:center;
-  transition:border-color .18s var(--ease),transform .18s var(--ease);
-}
+.icon-btn{width:44px;height:44px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);display:grid;place-items:center;transition:border-color .18s var(--ease),transform .18s var(--ease)}
 .icon-btn:hover{border-color:var(--line-strong);transform:translateY(-1px)}
-.icon-btn svg{width:18px;height:18px}
+.icon-btn svg{width:17px;height:17px}
 
-/* Hero */
+/* HERO — Courtside Live Scoreboard + Directo Bench Console */
 .hero{
   position:relative;
-  padding:108px 0 84px;
+  padding:76px 0 56px;
   overflow:hidden;
 }
-.court-art{
-  position:absolute;inset:0;width:100%;height:100%;
-  pointer-events:none;z-index:0;opacity:.9;
+@media(min-width:900px){.hero{padding:98px 0 80px}}
+.hero-grid{
+  display:grid;grid-template-columns:1fr;gap:22px;align-items:center;
 }
-.hero-inner{position:relative;z-index:1;text-align:center}
-.hero h1{
+@media(min-width:920px){
+  .hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:48px}
+}
+.hero-copy h1{
   font-family:var(--font-display);
-  font-size:clamp(2.55rem,6vw,4.95rem);
-  font-weight:700;line-height:.98;letter-spacing:-.04em;
-  margin:0 auto 20px;max-width:15ch;
+  font-size:clamp(2.25rem,8.2vw,4.5rem);
+  font-weight:700;line-height:.97;letter-spacing:-.04em;
+  margin:0 0 14px;
 }
+.hero-copy .accent{color:var(--brand)}
 .hero-lead{
-  font-size:clamp(1.05rem,1.4vw,1.22rem);
-  color:var(--ink-2);max-width:52ch;margin:0 auto 28px;line-height:1.55;
+  font-size:clamp(1rem,1.35vw,1.16rem);
+  color:var(--ink-2);margin:0 0 22px;max-width:46ch;
 }
-.cta-wrap{
-  display:flex;flex-direction:column;align-items:center;gap:12px;margin-bottom:32px;
-}
+.cta-stack{display:flex;flex-direction:column;gap:10px;align-items:stretch}
+@media(min-width:769px){.cta-stack{align-items:flex-start}}
 .btn{
-  display:inline-flex;align-items:center;justify-content:center;gap:10px;
-  min-height:52px;padding:0 30px;border-radius:999px;border:0;
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  min-height:52px;padding:0 28px;border-radius:14px;border:0;
   font-weight:700;font-size:1rem;letter-spacing:-.01em;
-  transition:transform .18s var(--ease),background-color .18s var(--ease),opacity .18s var(--ease);
+  transition:transform .18s var(--spring),background-color .18s var(--ease);
 }
-.btn:active{transform:scale(.98)}
+.btn:active{transform:scale(.97)}
 .btn-primary{background:var(--brand);color:var(--brand-ink)}
 .btn-primary:hover{background:var(--brand-hover);transform:translateY(-2px)}
-.cta-sub{
-  display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;
+.cta-meta{
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap;
   font-size:var(--t-sm);color:var(--muted);
 }
-.cta-sub a{
-  color:var(--ink-2);text-decoration:underline;text-underline-offset:4px;
-  transition:color .18s var(--ease);
-}
-.cta-sub a:hover{color:var(--ink)}
+.cta-meta a{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:4px;padding:8px 2px;display:inline-block}
 
-/* Install help box */
+/* Install help */
 .install-help{
-  max-width:600px;margin:0 auto 36px;padding:18px 20px;border-radius:16px;
+  margin-top:16px;padding:16px 18px;border-radius:14px;
   background:var(--surface);border:1px solid var(--brand);
-  text-align:left;font-size:var(--t-sm);color:var(--ink);
-  animation:fadeUp .24s var(--ease);
+  font-size:var(--t-sm);color:var(--ink);
 }
 .install-help[hidden]{display:none!important}
 .install-help strong{display:block;font-size:var(--t-body);margin-bottom:8px}
 .install-help ol{margin:0 0 10px;padding-left:20px;display:flex;flex-direction:column;gap:6px;color:var(--ink-2)}
-.install-help a.help-link{color:var(--brand);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.install-help a.help-link{color:var(--brand-text);font-weight:700;text-decoration:underline;text-underline-offset:3px;display:inline-block;padding:6px 0}
+.copy-url-btn{
+  margin-right:12px;padding:8px 14px;border-radius:10px;border:1px solid var(--line-strong);
+  background:var(--surface-2);color:var(--ink);font-weight:700;font-size:0.8125rem;
+}
 .kbd-ico{
   display:inline-flex;align-items:center;justify-content:center;
   min-width:24px;height:24px;padding:0 6px;border-radius:6px;
   background:var(--surface-2);border:1px solid var(--line-strong);
   font-weight:700;font-size:0.8125rem;vertical-align:middle;margin:0 2px;
 }
-@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 
-/* Interactive hero showcase */
-.stage{
-  max-width:980px;margin:0 auto;
-  display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);
-  gap:40px;align-items:center;text-align:left;
+/* Interactive Live Scoreboard & Bench Directo Simulator */
+.scoreboard{
+  background:var(--board-bg);color:var(--board-ink);
+  border-radius:24px;padding:18px;border:1px solid rgba(255,255,255,.10);
+  position:relative;overflow:hidden;
 }
-.phone-frame{
-  background:var(--surface);
-  border:2px solid var(--phone-bezel);
-  border-radius:34px;padding:10px;
-  width:100%;max-width:320px;margin:0 auto;
-  cursor:zoom-in;
-  transition:transform .24s var(--ease),border-color .24s var(--ease);
+.sb-top{
+  display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;
+  padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.10);margin-bottom:14px;
 }
-.phone-frame:hover{transform:translateY(-3px);border-color:var(--brand)}
-.phone-frame:focus-visible{outline:2px solid var(--brand);outline-offset:4px}
-.phone-screen{
-  border-radius:24px;overflow:hidden;background:var(--bg-alt);
-  aspect-ratio:780/1688;position:relative;
+.sb-team{font-size:0.8125rem;color:var(--board-muted);font-weight:600;display:block}
+.sb-score{font-family:var(--font-display);font-size:2.1rem;font-weight:700;line-height:1}
+.sb-mid{text-align:center}
+.sb-q{font-family:var(--font-display);font-size:0.875rem;font-weight:700;color:#f3d3a8}
+.sb-extra-box{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:12px 14px;border-radius:14px;background:var(--board-surface);margin-bottom:14px;
 }
-.phone-screen img{
-  width:100%;height:100%;object-fit:cover;display:block;
-  transition:opacity .22s var(--ease),transform .28s var(--ease);
+.sb-extra-label{font-size:var(--t-sm);color:var(--board-muted)}
+.sb-extra-val{font-family:var(--font-display);font-size:1.7rem;font-weight:700;color:var(--ok)}
+.sb-extra-val.neg{color:#f87171}
+.sb-formula{font-size:0.8125rem;color:var(--board-muted);margin:0 0 12px}
+.sb-btns{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.sb-act{
+  display:flex;flex-direction:column;align-items:center;gap:3px;
+  padding:12px 6px;border-radius:14px;border:1px solid rgba(255,255,255,.12);
+  background:var(--board-surface);color:var(--board-ink);font-weight:700;font-size:var(--t-sm);
+  transition:transform .16s var(--spring),border-color .18s var(--ease),background-color .18s var(--ease);
 }
-.phone-screen.swapping img{opacity:.25;transform:scale(.98)}
-.stage-side{display:flex;flex-direction:column;gap:20px}
-.tab-seg{
-  display:inline-flex;padding:4px;border-radius:999px;
-  background:var(--surface);border:1px solid var(--line);align-self:flex-start;
-  flex-wrap:wrap;
+.sb-act:active{transform:scale(.94);border-color:var(--brand);background:rgba(224,76,87,.22)}
+.sb-act span{font-size:0.8125rem;color:var(--board-muted);font-weight:500}
+.sb-log{
+  margin-top:12px;font-size:0.8125rem;color:#f3d3a8;min-height:20px;font-weight:600;
 }
-.preview-tab{
-  border:0;background:transparent;color:var(--ink-2);
-  font-size:var(--t-sm);font-weight:600;padding:9px 16px;border-radius:999px;
-  transition:background-color .18s var(--ease),color .18s var(--ease);
-}
-.preview-tab[aria-selected="true"]{background:var(--brand);color:var(--brand-ink);font-weight:700}
-.stage-meta h2{
-  font-family:var(--font-display);font-size:clamp(1.5rem,2.5vw,2.1rem);
-  font-weight:700;line-height:1.12;letter-spacing:-.025em;margin:0 0 10px;
-}
-.stage-meta p{margin:0 0 18px;color:var(--ink-2);max-width:48ch}
-.stage-points{
-  list-style:none;padding:0;margin:0;border-top:1px solid var(--line);
-}
-.stage-points li{
-  padding:11px 0;border-bottom:1px solid var(--line);
-  font-size:var(--t-sm);color:var(--ink);
-  display:flex;align-items:center;gap:10px;
-}
-.stage-points li::before{content:"—";color:var(--brand);font-weight:700}
-.stage-zoom-hint{font-size:var(--t-sm);color:var(--muted)}
 
 /* Sections */
-.section{padding:88px 0;border-top:1px solid var(--line)}
+.section{padding:64px 0;border-top:1px solid var(--line)}
+@media(min-width:769px){.section{padding:92px 0}}
 .section-alt{background:var(--bg-alt)}
-.sec-head{max-width:60ch;margin-bottom:44px}
+.sec-head{max-width:60ch;margin-bottom:32px}
 .sec-head h2{
   font-family:var(--font-display);font-size:var(--t-h2);
-  font-weight:700;line-height:1.08;letter-spacing:-.03em;margin:0 0 12px;
+  font-weight:700;line-height:1.06;letter-spacing:-.03em;margin:0 0 10px;
 }
 .sec-head p{margin:0;color:var(--ink-2)}
 
-/* Scroll reveal */
-.reveal{
-  opacity:0;transform:translateY(18px);
-  transition:opacity .52s var(--ease),transform .52s var(--ease);
+/* Interactive App Screens Stage */
+.stage{
+  display:grid;grid-template-columns:1fr;gap:24px;align-items:center;
 }
-.reveal.in{opacity:1;transform:translateY(0)}
+@media(min-width:900px){
+  .stage{grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:44px}
+}
+.stage-side{display:flex;flex-direction:column;gap:16px;order:-1}
+@media(min-width:900px){.stage-side{order:0}}
+.tab-seg{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:4px;
+  padding:4px;border-radius:14px;background:var(--surface);border:1px solid var(--line);
+}
+@media(min-width:900px){.tab-seg{display:inline-flex;align-self:flex-start;border-radius:999px}}
+.preview-tab{
+  border:0;background:transparent;color:var(--ink-2);
+  font-size:var(--t-sm);font-weight:600;padding:11px 6px;min-height:44px;border-radius:10px;
+  transition:background-color .18s var(--ease),color .18s var(--ease);
+}
+@media(min-width:900px){.preview-tab{padding:9px 18px;border-radius:999px}}
+.preview-tab[aria-selected="true"]{background:var(--brand);color:var(--brand-ink);font-weight:700}
+.stage-meta h3{
+  font-family:var(--font-display);font-size:clamp(1.35rem,2.4vw,1.9rem);
+  font-weight:700;line-height:1.14;margin:0 0 8px;
+}
+.stage-meta p{margin:0 0 14px;color:var(--ink-2)}
+.stage-points{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
+.stage-points li{padding:10px 0;border-bottom:1px solid var(--line);font-size:var(--t-sm);display:flex;gap:8px}
+.stage-points li::before{content:"✓";color:var(--brand);font-weight:800}
 
-/* Video section (clean hairline chapter index, zero button wall) */
-.video-grid{
-  display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);
-  gap:44px;align-items:center;
+.phone-frame{
+  background:var(--surface);border:2px solid var(--line-strong);border-radius:30px;padding:9px;
+  width:100%;max-width:290px;margin:0 auto;cursor:zoom-in;
+  transition:transform .22s var(--ease),border-color .22s var(--ease);
 }
+.phone-frame:hover{transform:translateY(-3px);border-color:var(--brand)}
+.phone-screen{border-radius:22px;overflow:hidden;aspect-ratio:780/1688;background:var(--bg-alt)}
+.phone-screen img{width:100%;height:100%;object-fit:cover;display:block;transition:opacity .2s var(--ease),transform .24s var(--ease)}
+.phone-screen.swapping img{opacity:.25;transform:scale(.97)}
+
+/* Video + Chapter index */
+.video-grid{display:grid;grid-template-columns:1fr;gap:28px;align-items:center}
+@media(min-width:900px){.video-grid{grid-template-columns:minmax(0,290px) minmax(0,1fr);gap:44px}}
 .video-shell{
-  border-radius:30px;padding:10px;background:var(--surface);border:2px solid var(--phone-bezel);
-  max-width:300px;width:100%;margin:0 auto;
+  border-radius:28px;padding:9px;background:var(--surface);border:2px solid var(--line-strong);
+  max-width:290px;width:100%;margin:0 auto;
 }
-.video-shell video{
-  width:100%;display:block;border-radius:21px;background:#0e0f12;aspect-ratio:9/16;
-}
-.chapter-list{
-  border-top:1px solid var(--line);margin-bottom:18px;
-}
+.video-shell video{width:100%;display:block;border-radius:20px;background:#0d0e12;aspect-ratio:9/16}
+.chapter-list{border-top:1px solid var(--line);margin-bottom:16px}
 .chapter-btn{
-  width:100%;border:0;border-bottom:1px solid var(--line);
-  background:transparent;padding:13px 6px;
-  display:grid;grid-template-columns:58px 1fr auto;gap:12px;align-items:center;
+  width:100%;border:0;border-bottom:1px solid var(--line);background:transparent;
+  padding:12px 6px;display:grid;grid-template-columns:54px 1fr auto;gap:10px;align-items:center;
   text-align:left;font-size:var(--t-sm);color:var(--ink-2);
   transition:background-color .16s var(--ease),color .16s var(--ease),padding-left .16s var(--ease);
 }
-.chapter-btn:hover{background:var(--surface);color:var(--ink);padding-left:12px}
-.chapter-btn[aria-current="true"]{
-  color:var(--ink);font-weight:700;background:var(--brand-soft);padding-left:12px;
-}
-.chapter-time{color:var(--brand);font-weight:700}
-.video-dl{
-  font-size:var(--t-sm);color:var(--muted);text-decoration:underline;text-underline-offset:4px;
-}
-.video-dl:hover{color:var(--ink)}
+.chapter-btn[aria-current="true"]{background:var(--brand-soft);color:var(--ink);font-weight:700;padding-left:10px}
+.chapter-time{color:var(--brand-text);font-weight:700}
+.video-dl{font-size:var(--t-sm);color:var(--muted);text-decoration:underline;text-underline-offset:4px;display:inline-block;padding:8px 0}
 
 /* 3 Steps */
-.steps-grid{
-  display:grid;grid-template-columns:repeat(3,1fr);gap:24px;
-}
-.step{
-  padding:26px 24px;border-radius:var(--r);background:var(--surface);border:1px solid var(--line);
-}
-.step-num{
-  font-family:var(--font-display);font-size:1.85rem;font-weight:700;
-  color:var(--brand);line-height:1;margin-bottom:14px;
-}
-.step h3{font-family:var(--font-display);font-size:1.2rem;margin:0 0 8px}
-.step p{margin:0;color:var(--ink-2)}
+.steps-grid{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:769px){.steps-grid{grid-template-columns:repeat(3,1fr);gap:22px}}
+.step{padding:22px;border-radius:var(--r);background:var(--surface);border:1px solid var(--line)}
+.step-num{font-family:var(--font-display);font-size:1.75rem;font-weight:700;color:var(--brand);line-height:1;margin-bottom:10px}
+.step h3{font-family:var(--font-display);font-size:1.15rem;margin:0 0 6px}
+.step p{margin:0;color:var(--ink-2);font-size:var(--t-sm)}
 
-/* 4 Editorial Shots */
-.shots-grid{
-  display:grid;grid-template-columns:repeat(2,1fr);gap:24px;
+/* 4 Swipeable Shots in mobile / 2x2 desktop */
+.shots-rail{
+  display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;
+  padding:4px 20px 14px;margin:0 -20px;scrollbar-width:none;
+}
+.shots-rail::-webkit-scrollbar{display:none}
+@media(min-width:900px){
+  .shots-rail{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;overflow:visible;padding:0;margin:0}
 }
 .shot{
-  display:grid;grid-template-columns:148px 1fr;gap:20px;align-items:center;
-  padding:20px;border-radius:var(--r);background:var(--surface);border:1px solid var(--line);
-  transition:border-color .2s var(--ease),transform .2s var(--ease);
+  flex:0 0 84vw;max-width:340px;scroll-snap-align:start;
+  display:grid;grid-template-columns:112px 1fr;gap:14px;align-items:center;
+  padding:16px;border-radius:var(--r);background:var(--surface);border:1px solid var(--line);
+  cursor:zoom-in;
 }
-.shot:hover{border-color:var(--brand);transform:translateY(-2px)}
-.shot-trigger{
-  border:0;padding:0;background:transparent;border-radius:14px;overflow:hidden;
-  border:1px solid var(--line);cursor:zoom-in;display:block;
-}
+@media(min-width:900px){.shot{max-width:none;grid-template-columns:140px 1fr;gap:20px;padding:20px}}
+.shot-trigger{border:0;padding:0;background:transparent;border-radius:12px;overflow:hidden;border:1px solid var(--line);cursor:zoom-in;display:block}
 .shot-trigger img{width:100%;aspect-ratio:9/19;object-fit:cover;display:block}
-.shot h3{font-family:var(--font-display);font-size:1.18rem;margin:0 0 8px}
-.shot p{margin:0 0 10px;color:var(--ink-2);font-size:var(--t-sm)}
-.shot-open{font-size:var(--t-sm);font-weight:600;color:var(--brand)}
+.shot h3{font-family:var(--font-display);font-size:1.12rem;margin:0 0 6px}
+.shot p{margin:0 0 8px;color:var(--ink-2);font-size:var(--t-sm)}
+.shot-open{font-size:var(--t-sm);font-weight:700;color:var(--brand-text)}
 
 /* 6 Benefits */
-.benefits-grid{
-  display:grid;grid-template-columns:repeat(3,1fr);gap:20px;
-}
-.benefit{
-  padding:24px;border-radius:var(--r);background:var(--surface);border:1px solid var(--line);
-}
-.benefit h3{font-family:var(--font-display);font-size:1.12rem;margin:0 0 8px}
+.benefits-grid{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:769px){.benefits-grid{grid-template-columns:repeat(3,1fr);gap:18px}}
+.benefit{padding:20px;border-radius:var(--r);background:var(--surface);border:1px solid var(--line)}
+.benefit h3{font-family:var(--font-display);font-size:1.1rem;margin:0 0 6px}
 .benefit p{margin:0;color:var(--ink-2);font-size:var(--t-sm)}
 
-/* FAQ */
+/* FAQ & Final */
 .faq-list{border-top:1px solid var(--line);max-width:780px}
-.faq-list details{border-bottom:1px solid var(--line);padding:18px 0}
-.faq-list summary{
-  list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;
-  font-weight:700;cursor:pointer;font-size:1.05rem;
-}
+.faq-list details{border-bottom:1px solid var(--line);padding:16px 0}
+.faq-list summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:700;cursor:pointer}
 .faq-list summary::-webkit-details-marker{display:none}
 .faq-list summary::after{content:"+";font-size:1.3rem;color:var(--brand);transition:transform .2s var(--ease)}
 .faq-list details[open] summary::after{transform:rotate(45deg)}
-.faq-list details p{margin:12px 0 0;color:var(--ink-2);max-width:65ch}
+.faq-list details p{margin:10px 0 0;color:var(--ink-2);font-size:var(--t-sm)}
 
-/* Final CTA band */
 .final{
-  text-align:center;padding:92px 0;border-top:1px solid var(--line);
+  text-align:center;padding:76px 0;border-top:1px solid var(--line);
   background:radial-gradient(60% 80% at 50% 100%,var(--brand-soft),transparent 72%);
 }
-.final h2{
-  font-family:var(--font-display);font-size:clamp(2rem,4.4vw,3.3rem);
-  font-weight:700;line-height:1.06;letter-spacing:-.035em;margin:0 auto 14px;max-width:16ch;
-}
-.final p{color:var(--ink-2);margin:0 auto 28px;max-width:46ch}
+.final h2{font-family:var(--font-display);font-size:clamp(1.85rem,4.4vw,3.2rem);margin:0 auto 12px;max-width:16ch;line-height:1.06}
+.final p{color:var(--ink-2);margin:0 auto 24px;max-width:44ch}
 
-footer{padding:30px 0 44px;border-top:1px solid var(--line);font-size:var(--t-sm);color:var(--muted)}
-.footer-inner{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+footer{padding:28px 0 40px;border-top:1px solid var(--line);font-size:var(--t-sm);color:var(--muted)}
+.footer-inner{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 
-/* Sticky mobile bar (zero dead padding when hidden) */
+/* Sticky mobile dock */
 .mobile-bar{
-  position:fixed;inset:auto 0 0 0;z-index:70;
-  padding:12px 16px calc(12px + env(safe-area-inset-bottom));
-  background:var(--nav-bg);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-  border-top:1px solid var(--line);
-  transform:translateY(110%);opacity:0;pointer-events:none;
+  position:fixed;inset:auto 12px calc(10px + env(safe-area-inset-bottom)) 12px;z-index:90;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:10px 10px 10px 14px;border-radius:18px;
+  background:var(--surface);border:1px solid var(--line-strong);
+  box-shadow:0 12px 30px rgba(0,0,0,.32);
+  transform:translateY(130%);opacity:0;pointer-events:none;
   transition:transform .25s var(--ease),opacity .25s var(--ease);
 }
 .mobile-bar.visible{transform:translateY(0);opacity:1;pointer-events:auto}
-.mobile-bar .btn{width:100%}
+@media(min-width:769px){.mobile-bar{display:none}}
+.mobile-bar-text strong{display:block;font-family:var(--font-display);font-size:0.95rem;line-height:1.15}
+.mobile-bar-text span{display:block;font-size:0.8125rem;color:var(--muted)}
+.mobile-bar .btn{min-height:44px;padding:0 18px;border-radius:12px;font-size:var(--t-sm);flex:none}
 
-/* Lightbox (fixed contrast in both themes) */
+/* Lightbox */
 .lightbox{
-  position:fixed;inset:0;z-index:120;
-  background:rgba(12,13,16,.92);backdrop-filter:blur(6px);
-  display:grid;place-items:center;padding:24px;
+  position:fixed;inset:0;z-index:120;background:rgba(12,13,16,.93);backdrop-filter:blur(6px);
+  display:grid;place-items:center;padding:20px;
 }
 .lightbox[hidden]{display:none!important}
-.lightbox-inner{
-  position:relative;max-width:min(420px,100%);max-height:92vh;
-  display:flex;flex-direction:column;align-items:center;gap:12px;
-}
-.lightbox-inner img{
-  max-height:78vh;width:auto;max-width:100%;border-radius:18px;
-  border:1px solid rgba(255,255,255,.16);
-}
-.lightbox-caption{color:#f5f3ef;font-size:var(--t-sm);text-align:center;margin:0}
+.lightbox-inner{max-width:min(420px,100%);max-height:92vh;display:flex;flex-direction:column;align-items:center;gap:12px}
+.lightbox-inner img{max-height:78vh;width:auto;max-width:100%;border-radius:18px;border:1px solid rgba(255,255,255,.16)}
+.lightbox-caption{color:#f6f4ef;font-size:var(--t-sm);text-align:center;margin:0}
 .lightbox-close{
-  position:fixed;top:18px;right:18px;width:44px;height:44px;border-radius:999px;
-  border:1px solid rgba(255,255,255,.25);background:rgba(20,22,27,.9);color:#ffffff;
-  font-size:1.2rem;display:grid;place-items:center;
+  position:fixed;top:16px;right:16px;width:44px;height:44px;border-radius:999px;
+  border:1px solid rgba(255,255,255,.25);background:rgba(20,22,27,.9);color:#fff;font-size:1.2rem;display:grid;place-items:center;
 }
 
-@media(min-width:769px){.mobile-bar{display:none}}
-@media(max-width:960px){
-  .stage,.video-grid{grid-template-columns:1fr;gap:22px}
-  .stage-side{align-items:center;text-align:center;order:-1}
-  .tab-seg{align-self:center;width:100%;display:grid;grid-template-columns:repeat(4,1fr)}
-  .preview-tab{padding:9px 6px}
-  .stage-points{text-align:left;width:100%;max-width:460px}
-  .steps-grid,.benefits-grid{grid-template-columns:repeat(2,1fr)}
-  .shots-grid{grid-template-columns:1fr}
-}
-@media(max-width:720px){
-  .nav-link{display:none}
-  .hero{padding:80px 0 56px}
-  .hero h1{font-size:clamp(2.2rem,9vw,2.9rem);margin-bottom:14px}
-  .hero-lead{margin-bottom:22px}
-  .cta-wrap{margin-bottom:24px;width:100%}
-  .cta-wrap .btn-primary{width:100%}
-  .section{padding:56px 0}
-  .steps-grid,.benefits-grid{grid-template-columns:1fr}
-  .shot{grid-template-columns:112px 1fr;gap:14px;padding:16px}
-  .phone-frame{max-width:276px}
-}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .reveal{opacity:1;transform:none;transition:none}
   *{transition-duration:.01ms!important;animation:none!important}
 }
 </style>
@@ -450,12 +400,12 @@ footer{padding:30px 0 44px;border-top:1px solid var(--line);font-size:var(--t-sm
           <rect x="292" y="266" width="36" height="140" rx="11" fill="#f3d3a8"/>
         </g>
       </svg>
-      <span class="brand-wordmark">Estadísticas</span>
+      <span>Estadísticas</span>
     </a>
     <nav class="nav-actions" aria-label="Navegación">
+      <a class="nav-link" href="#pantallas">Pantallas</a>
       <a class="nav-link" href="#video">Vídeo</a>
       <a class="nav-link" href="#como-funciona">Cómo funciona</a>
-      <a class="nav-link" href="#funciones">Pantallas</a>
       <a class="nav-link" href="#preguntas">Preguntas</a>
       <button type="button" class="icon-btn" id="theme" aria-label="Cambiar tema claro u oscuro">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
@@ -466,39 +416,68 @@ footer{padding:30px 0 44px;border-top:1px solid var(--line);font-size:var(--t-sm
 
 <main id="contenido">
   <section class="hero" id="hero">
-    <svg class="court-art" viewBox="0 0 1440 720" fill="none" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
-      <circle cx="720" cy="360" r="140" stroke="var(--court-line)" stroke-width="2"/>
-      <line x1="0" y1="360" x2="1440" y2="360" stroke="var(--court-line)" stroke-width="1.5"/>
-      <path d="M 140 0 A 380 380 0 0 0 1300 0" stroke="var(--court-line)" stroke-width="2"/>
-      <path d="M 140 720 A 380 380 0 0 1 1300 720" stroke="var(--court-line)" stroke-width="2"/>
-    </svg>
+    <div class="wrap">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <h1>Actas FBM y <span class="accent">Directo</span> desde el banquillo.</h1>
+          <p class="hero-lead">Importa el acta PDF en un toque, apunta rebotes, robos y pérdidas sin cobertura y comparte el resumen del partido.</p>
 
-    <div class="wrap hero-inner">
-      <h1>Actas FBM y Directo en una sola app.</h1>
-      <p class="hero-lead">Sube el PDF del acta, registra rebotes, robos y pérdidas desde el banquillo y comparte el resumen del equipo en segundos.</p>
+          <div class="cta-stack">
+            <button type="button" class="btn btn-primary" id="install">
+              <span class="btn-label">Instalar gratis</span>
+              <span class="btn-ico" aria-hidden="true">↓</span>
+            </button>
+            <div class="cta-meta">
+              <span>Android, iPhone y PC · sin cobertura</span>
+              <a id="openApp" href="./?from=landing">Abrir en el navegador</a>
+            </div>
+          </div>
 
-      <div class="cta-wrap">
-        <button type="button" class="btn btn-primary" id="install">
-          <span class="btn-label">Instalar gratis</span>
-          <span class="btn-ico" aria-hidden="true">↓</span>
-        </button>
-        <div class="cta-sub">
-          <span>Android, iPhone y ordenador · sin cobertura en el pabellón</span>
-          <a id="openApp" href="./?from=landing">Abrir en el navegador</a>
+          <div class="install-help" id="installHelp" role="status" aria-live="polite" hidden></div>
+        </div>
+
+        <div class="scoreboard" aria-label="Simulador interactivo de Directo en banquillo">
+          <div class="sb-top">
+            <div><span class="sb-team">CLUB NORTE</span><span class="sb-score num">64</span></div>
+            <div class="sb-mid"><div class="sb-q">Q4 · DIRECTO</div></div>
+            <div style="text-align:right"><span class="sb-team">RIVAL</span><span class="sb-score num">58</span></div>
+          </div>
+
+          <div class="sb-extra-box">
+            <div>
+              <div class="sb-extra-label">Posesiones extra del partido</div>
+              <div class="sb-formula num" id="sbBreakdown">Reb. Of. 11 · Robos 9 · Pérdidas 13</div>
+            </div>
+            <div class="sb-extra-val num" id="sbExtra">+7</div>
+          </div>
+
+          <div class="sb-btns">
+            <button type="button" class="sb-act" data-sb="orb">+1 Reb. Of.<span>Suma +1</span></button>
+            <button type="button" class="sb-act" data-sb="stl">+1 Robo<span>Suma +1</span></button>
+            <button type="button" class="sb-act" data-sb="to">+1 Pérdida<span>Resta -1</span></button>
+          </div>
+          <div class="sb-log" id="sbLog" aria-live="polite">Pruébalo: toca un botón como si estuvieras en el banquillo.</div>
         </div>
       </div>
+    </div>
+  </section>
 
-      <div class="install-help" id="installHelp" role="status" aria-live="polite" hidden></div>
+  <section class="section section-alt" id="pantallas">
+    <div class="wrap">
+      <div class="sec-head gs-reveal">
+        <h2>Explora la app real antes de instalar</h2>
+        <p>Elige una vista y toca la pantalla del teléfono para ampliarla a tamaño completo.</p>
+      </div>
 
       <div class="stage">
-        <div class="phone-frame" id="simFrame" role="button" tabindex="0" aria-label="Ampliar captura actual de la app">
+        <div class="phone-frame" id="simFrame" role="button" tabindex="0" aria-label="Ampliar captura actual">
           <div class="phone-screen" id="simScreen">
-            <img id="heroPreviewImg" src="landing/equipo.webp" alt="Vista general de estadísticas del equipo" width="780" height="1688">
+            <img id="heroPreviewImg" src="landing/equipo.webp" alt="Estadísticas del equipo" width="780" height="1688">
           </div>
         </div>
 
         <div class="stage-side">
-          <div class="tab-seg" role="tablist" aria-label="Pantallas de Estadísticas">
+          <div class="tab-seg" role="tablist" aria-label="Pantallas de la app">
             <button type="button" class="preview-tab" role="tab" aria-selected="true" aria-controls="stagePanel" data-view="equipo">Equipo</button>
             <button type="button" class="preview-tab" role="tab" aria-selected="false" aria-controls="stagePanel" data-view="directo">Directo</button>
             <button type="button" class="preview-tab" role="tab" aria-selected="false" aria-controls="stagePanel" data-view="jugadora">Ficha</button>
@@ -506,7 +485,7 @@ footer{padding:30px 0 44px;border-top:1px solid var(--line);font-size:var(--t-sm
           </div>
 
           <div class="stage-meta" id="stagePanel" role="tabpanel">
-            <h2 id="stageTitle">Toda la temporada del equipo de un vistazo</h2>
+            <h3 id="stageTitle">Toda la temporada del equipo de un vistazo</h3>
             <p id="stageDesc">Puntos, porcentajes de tiro, faltas, minutos y posesiones extra calculadas automáticamente al importar cada acta PDF de la FBM.</p>
             <ul class="stage-points" id="stagePoints">
               <li>Importa el acta PDF oficial sin teclear números a mano</li>
@@ -514,20 +493,19 @@ footer{padding:30px 0 44px;border-top:1px solid var(--line);font-size:var(--t-sm
               <li>Multiequipo separado por categoría y cuerpo técnico</li>
             </ul>
           </div>
-          <span class="stage-zoom-hint">Toca la pantalla del teléfono para verla en grande.</span>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="section section-alt" id="video">
+  <section class="section" id="video">
     <div class="wrap">
-      <div class="sec-head reveal">
+      <div class="sec-head gs-reveal">
         <h2>Mírala funcionar en un minuto</h2>
-        <p>Un recorrido real por la app en móvil: del acta oficial y el banquillo al resumen listo para el grupo del equipo.</p>
+        <p>Toca cualquier capítulo para saltar directo a esa parte del vídeo demo real.</p>
       </div>
 
-      <div class="video-grid reveal">
+      <div class="video-grid">
         <div class="video-shell">
           <video id="demoVideo" controls playsinline preload="metadata" poster="landing/equipo.webp">
             <source src="landing/demo.mp4" type="video/mp4">
@@ -536,10 +514,10 @@ footer{padding:30px 0 44px;border-top:1px solid var(--line);font-size:var(--t-sm
 
         <div>
           <div class="chapter-list" aria-label="Capítulos del vídeo">
-            <button type="button" class="chapter-btn" data-seek="0" aria-current="true"><span class="chapter-time num">00:00</span><span>Resumen del equipo y clasificación de métricas</span><span>▶</span></button>
+            <button type="button" class="chapter-btn" data-seek="0" aria-current="true"><span class="chapter-time num">00:00</span><span>Resumen del equipo y métricas</span><span>▶</span></button>
             <button type="button" class="chapter-btn" data-seek="7"><span class="chapter-time num">00:07</span><span>Importar acta PDF de la FBM</span><span>▶</span></button>
             <button type="button" class="chapter-btn" data-seek="15"><span class="chapter-time num">00:15</span><span>Modo Directo desde el banquillo</span><span>▶</span></button>
-            <button type="button" class="chapter-btn" data-seek="23"><span class="chapter-time num">00:23</span><span>Rebotes, robos, pérdidas y posesiones extra</span><span>▶</span></button>
+            <button type="button" class="chapter-btn" data-seek="23"><span class="chapter-time num">00:23</span><span>Rebotes, robos y posesiones extra</span><span>▶</span></button>
             <button type="button" class="chapter-btn" data-seek="31"><span class="chapter-time num">00:31</span><span>Ficha individual por jugadora</span><span>▶</span></button>
             <button type="button" class="chapter-btn" data-seek="39"><span class="chapter-time num">00:39</span><span>Evolución por partido y promedios</span><span>▶</span></button>
             <button type="button" class="chapter-btn" data-seek="47"><span class="chapter-time num">00:47</span><span>Compartir tarjeta limpia por WhatsApp</span><span>▶</span></button>
@@ -551,156 +529,102 @@ footer{padding:30px 0 44px;border-top:1px solid var(--line);font-size:var(--t-sm
     </div>
   </section>
 
-  <section class="section" id="como-funciona">
+  <section class="section section-alt" id="como-funciona">
     <div class="wrap">
-      <div class="sec-head reveal">
+      <div class="sec-head gs-reveal">
         <h2>De la mesa del partido al análisis en tres pasos</h2>
-        <p>Sin hojas de cálculo rotas ni copiar tablas a mano cada domingo por la noche.</p>
+        <p>Sin hojas de cálculo rotas ni copiar tablas a mano cada domingo.</p>
       </div>
-
-      <div class="steps-grid reveal">
+      <div class="steps-grid">
         <article class="step">
           <div class="step-num num">1</div>
           <h3>Sube el acta FBM</h3>
-          <p>Importa el PDF oficial del partido y la app extrae puntos, tiros libres, triples, faltas y minutos al instante.</p>
+          <p>Importa el PDF oficial y extrae puntos, tiros libres, triples, faltas y minutos automáticamente.</p>
         </article>
         <article class="step">
           <div class="step-num num">2</div>
           <h3>Apunta el Directo</h3>
-          <p>Desde el banquillo registra con un toque rebotes ofensivos, robos, tapones y pérdidas aunque no haya cobertura.</p>
+          <p>Desde el banquillo registra rebotes ofensivos, robos, tapones y pérdidas aunque no haya cobertura.</p>
         </article>
         <article class="step">
           <div class="step-num num">3</div>
           <h3>Comparte y decide</h3>
-          <p>Consulta la ficha individual, detecta quién genera posesiones extra y envía el resumen visual al cuerpo técnico.</p>
+          <p>Revisa quién genera posesiones extra y envía el resumen visual limpio al cuerpo técnico.</p>
         </article>
       </div>
     </div>
   </section>
 
-  <section class="section section-alt" id="funciones">
+  <section class="section" id="funciones">
     <div class="wrap">
-      <div class="sec-head reveal">
-        <h2>Cada momento del partido en su pantalla</h2>
-        <p>Toca cualquier captura para inspeccionarla a tamaño completo.</p>
+      <div class="sec-head gs-reveal">
+        <h2>Cada pantalla al detalle</h2>
+        <p>Desliza en móvil y toca cualquier captura para ampliarla.</p>
       </div>
-
-      <div class="shots-grid reveal">
+      <div class="shots-rail">
         <article class="shot">
           <button type="button" class="shot-trigger" data-zoom="landing/equipo.webp" data-caption="Tabla completa del equipo con promedios, tiros y posesiones extra.">
             <img src="landing/equipo.webp" alt="Estadísticas del equipo" loading="lazy" width="390" height="844">
           </button>
-          <div>
-            <h3>Panel de equipo</h3>
-            <p>Compara toda la plantilla en una tabla clara con ordenación por cualquier métrica y promedios por partido.</p>
-            <span class="shot-open">Ampliar captura →</span>
-          </div>
+          <div><h3>Panel de equipo</h3><p>Ordena la plantilla por cualquier métrica y compara promedios al instante.</p><span class="shot-open">Ampliar →</span></div>
         </article>
-
         <article class="shot">
-          <button type="button" class="shot-trigger" data-zoom="landing/directo.webp" data-caption="Botones grandes en Directo para apuntar rebotes, robos y pérdidas con una mano.">
+          <button type="button" class="shot-trigger" data-zoom="landing/directo.webp" data-caption="Botones grandes en Directo para apuntar con una mano desde el banquillo.">
             <img src="landing/directo.webp" alt="Registro en Directo" loading="lazy" width="390" height="844">
           </button>
-          <div>
-            <h3>Directo desde el banquillo</h3>
-            <p>Interfaz rápida pensada para no perder ojo de la pista: un toque por acción, deshacer inmediato y fusión automática.</p>
-            <span class="shot-open">Ampliar captura →</span>
-          </div>
+          <div><h3>Modo Directo</h3><p>Un toque por acción, deshacer inmediato y fusión segura entre dispositivos.</p><span class="shot-open">Ampliar →</span></div>
         </article>
-
         <article class="shot">
           <button type="button" class="shot-trigger" data-zoom="landing/jugadora.webp" data-caption="Ficha individual limpia con evolución de partidos y porcentajes.">
-            <img src="landing/jugadora.webp" alt="Ficha individual de jugadora" loading="lazy" width="390" height="844">
+            <img src="landing/jugadora.webp" alt="Ficha individual" loading="lazy" width="390" height="844">
           </button>
-          <div>
-            <h3>Ficha individual</h3>
-            <p>Historial partido a partido, promedios limpios y balance de posesiones extra para preparar charlas individuales.</p>
-            <span class="shot-open">Ampliar captura →</span>
-          </div>
+          <div><h3>Ficha individual</h3><p>Evolución partido a partido y balance real de posesiones extra por jugadora.</p><span class="shot-open">Ampliar →</span></div>
         </article>
-
         <article class="shot">
           <button type="button" class="shot-trigger" data-zoom="landing/compartir.webp" data-caption="Resumen listo para compartir con el cuerpo técnico o el grupo del equipo.">
-            <img src="landing/compartir.webp" alt="Compartir resumen del partido" loading="lazy" width="390" height="844">
+            <img src="landing/compartir.webp" alt="Compartir resumen" loading="lazy" width="390" height="844">
           </button>
-          <div>
-            <h3>Resumen para compartir</h3>
-            <p>Genera una vista limpia del partido o la temporada para enviar al instante sin capturas cortadas.</p>
-            <span class="shot-open">Ampliar captura →</span>
-          </div>
+          <div><h3>Compartir resumen</h3><p>Tarjeta limpia para enviar por WhatsApp sin capturas cortadas ni ruido.</p><span class="shot-open">Ampliar →</span></div>
         </article>
       </div>
     </div>
   </section>
 
-  <section class="section">
+  <section class="section section-alt">
     <div class="wrap">
-      <div class="sec-head reveal">
+      <div class="sec-head gs-reveal">
         <h2>Pensada para pabellones sin cobertura</h2>
-        <p>Construida con entrenadores para aguantar partidos reales, cambios de banquillo y móviles sin señal.</p>
       </div>
-
-      <div class="benefits-grid reveal">
-        <article class="benefit">
-          <h3>Funciona offline</h3>
-          <p>Apunta todo el partido en modo avión; al recuperar señal se sincroniza sin perder una sola acción.</p>
-        </article>
-        <article class="benefit">
-          <h3>Posesiones extra reales</h3>
-          <p>Calcula automáticamente el impacto de rebotes ofensivos y robos frente a pérdidas y rebotes concedidos.</p>
-        </article>
-        <article class="benefit">
-          <h3>Varios equipos aislados</h3>
-          <p>Gestiona varios equipos o temporadas en la misma app manteniendo sus plantillas y datos separados.</p>
-        </article>
-        <article class="benefit">
-          <h3>Sincronización en equipo</h3>
-          <p>Un entrenador lleva el Directo y otro revisa la ficha al terminar, fusionando eventos sin pisarse.</p>
-        </article>
-        <article class="benefit">
-          <h3>Ligera e instantánea</h3>
-          <p>Se instala en segundos desde el navegador, ocupa menos de 1 MB y no llena la memoria del teléfono.</p>
-        </article>
-        <article class="benefit">
-          <h3>Gratis y privada</h3>
-          <p>Sin anuncios, sin suscripciones y con exportación completa de tus copias de seguridad en cualquier momento.</p>
-        </article>
+      <div class="benefits-grid">
+        <article class="benefit"><h3>Funciona offline</h3><p>Apunta todo el partido en modo avión y sincroniza al recuperar señal sin perder datos.</p></article>
+        <article class="benefit"><h3>Posesiones extra reales</h3><p>Calcula al instante el balance de rebotes ofensivos y robos frente a pérdidas y concedidos.</p></article>
+        <article class="benefit"><h3>Varios equipos aislados</h3><p>Gestiona varias categorías o temporadas manteniendo plantillas y datos separados.</p></article>
+        <article class="benefit"><h3>Sincronización en equipo</h3><p>Varios entrenadores pueden anotar o consultar el partido fusionando eventos sin pisarse.</p></article>
+        <article class="benefit"><h3>Ligera e instantánea</h3><p>Se instala en segundos desde el navegador, ocupa menos de 1 MB y abre a pantalla completa.</p></article>
+        <article class="benefit"><h3>Gratis y privada</h3><p>Sin anuncios, sin suscripciones y con exportación completa de tus copias en JSON.</p></article>
       </div>
     </div>
   </section>
 
-  <section class="section section-alt" id="preguntas">
+  <section class="section" id="preguntas">
     <div class="wrap">
-      <div class="sec-head reveal">
-        <h2>Preguntas frecuentes</h2>
-      </div>
-      <div class="faq-list reveal">
-        <details>
-          <summary>¿Cómo se instala en iPhone o iPad?</summary>
-          <p>Abre esta página en Safari, toca el botón Compartir <span class="kbd-ico">□↑</span> y elige <strong>Añadir a pantalla de inicio</strong>. Quedará como una app más con su icono.</p>
-        </details>
-        <details>
-          <summary>¿Qué pasa si abro el enlace desde WhatsApp o Instagram?</summary>
-          <p>Los navegadores internos de WhatsApp o Instagram bloquean la instalación. Pulsa <strong>Instalar gratis</strong> y te abriremos Chrome (en Android) o te indicaremos cómo abrirlo en Safari (en iPhone).</p>
-        </details>
-        <details>
-          <summary>¿Es gratis y mantiene privados los datos de mi equipo?</summary>
-          <p>Sí, es gratuita y los datos viven en tu dispositivo o en el espacio privado de tu equipo. No vendemos datos ni mostramos publicidad.</p>
-        </details>
+      <div class="sec-head gs-reveal"><h2>Preguntas frecuentes</h2></div>
+      <div class="faq-list">
+        <details><summary>¿Cómo se instala en iPhone o iPad?</summary><p>Abre esta página en Safari, toca Compartir <span class="kbd-ico">□↑</span> y pulsa <strong>Añadir a pantalla de inicio</strong>.</p></details>
+        <details><summary>¿Qué pasa si abro desde WhatsApp o Instagram?</summary><p>Al pulsar <strong>Instalar gratis</strong> te abrimos Chrome en Android o te guiamos para abrir en Safari en iPhone.</p></details>
+        <details><summary>¿Es gratis y mantiene privados los datos?</summary><p>Sí, es gratuita, sin publicidad y con control total sobre tus copias y espacios de equipo.</p></details>
       </div>
     </div>
   </section>
 
   <section class="final">
-    <div class="wrap reveal">
+    <div class="wrap">
       <h2>Llévala instalada al próximo partido</h2>
-      <p>Se instala en 15 segundos y funciona sin cobertura desde el primer cuarto.</p>
-      <div class="cta-wrap" style="margin-bottom:0">
-        <button type="button" class="btn btn-primary" id="installBottom">
-          <span class="btn-label">Instalar gratis</span>
-          <span class="btn-ico" aria-hidden="true">↓</span>
-        </button>
-      </div>
+      <p>15 segundos para instalar. Lista en el banquillo incluso sin cobertura.</p>
+      <button type="button" class="btn btn-primary" id="installBottom">
+        <span class="btn-label">Instalar gratis</span>
+        <span class="btn-ico" aria-hidden="true">↓</span>
+      </button>
     </div>
   </section>
 </main>
@@ -713,6 +637,10 @@ footer{padding:30px 0 44px;border-top:1px solid var(--line);font-size:var(--t-sm
 </footer>
 
 <div class="mobile-bar" id="mobileBar">
+  <div class="mobile-bar-text">
+    <strong>Estadísticas FBM</strong>
+    <span>Gratis · &lt;1 MB · offline</span>
+  </div>
   <button type="button" class="btn btn-primary" id="installSticky">
     <span class="btn-label">Instalar gratis</span>
     <span class="btn-ico" aria-hidden="true">↓</span>
@@ -768,10 +696,7 @@ function showHelp(title, stepsHtml, extraHtml){
 }
 
 async function install(){
-  if (installed) {
-    location.href = './?from=installed';
-    return;
-  }
+  if (installed) { location.href = './?from=installed'; return; }
   if (installPrompt) {
     const p = installPrompt;
     installPrompt = null;
@@ -779,8 +704,7 @@ async function install(){
       await p.prompt();
       const res = await p.userChoice;
       if (res && res.outcome === 'accepted') {
-        installed = true;
-        setButtons('Abrir app', '↗');
+        installed = true; setButtons('Abrir app', '↗');
         if (installHelp) installHelp.hidden = true;
       }
     } catch (e) {}
@@ -796,18 +720,20 @@ async function install(){
     return;
   }
   if (isIOS) {
-    if (inApp || isChromeIOS || isFirefox) {
-      showHelp(
-        'Instalar en iPhone / iPad',
-        '<li>Abre esta misma página en <strong>Safari</strong>.</li><li>Toca el botón <strong>Compartir</strong> <span class="kbd-ico">□↑</span> y elige <strong>Añadir a pantalla de inicio</strong>.</li>',
-        '<a class="help-link" href="./?from=landing">Abrir en el navegador mientras tanto</a>'
-      );
-    } else {
-      showHelp(
-        'Instalar en iPhone / iPad (Safari)',
-        '<li>Toca el botón <strong>Compartir</strong> <span class="kbd-ico">□↑</span> en la barra inferior de Safari.</li><li>Desliza y pulsa <strong>Añadir a pantalla de inicio</strong> → <strong>Añadir</strong>.</li>',
-        '<a class="help-link" href="./?from=landing">Abrir en el navegador ahora</a>'
-      );
+    const needSafari = inApp || isChromeIOS || isFirefox;
+    const copyBtn = needSafari ? '<button type="button" class="copy-url-btn" id="copyUrlBtn">Copiar enlace para Safari</button>' : '';
+    showHelp(
+      needSafari ? 'Instalar en iPhone / iPad' : 'Instalar en iPhone / iPad (Safari)',
+      needSafari
+        ? '<li>Copia el enlace y abre esta página en <strong>Safari</strong>.</li><li>Toca <strong>Compartir</strong> <span class="kbd-ico">□↑</span> y elige <strong>Añadir a pantalla de inicio</strong>.</li>'
+        : '<li>Toca el botón <strong>Compartir</strong> <span class="kbd-ico">□↑</span> en la barra inferior de Safari.</li><li>Desliza y pulsa <strong>Añadir a pantalla de inicio</strong> → <strong>Añadir</strong>.</li>',
+      copyBtn + '<a class="help-link" href="./?from=landing">Abrir en el navegador ahora</a>'
+    );
+    const cb = document.getElementById('copyUrlBtn');
+    if (cb && navigator.clipboard) {
+      cb.addEventListener('click', () => {
+        navigator.clipboard.writeText(location.href).then(() => { cb.textContent = '¡Enlace copiado!'; }).catch(() => {});
+      });
     }
     return;
   }
@@ -819,24 +745,16 @@ async function install(){
 }
 
 installBtns.forEach(btn => btn.addEventListener('click', install));
-
-window.addEventListener('beforeinstallprompt', e => {
-  e.preventDefault();
-  installPrompt = e;
-});
-
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installPrompt = e; });
 window.addEventListener('appinstalled', () => {
-  installed = true;
-  installPrompt = null;
-  setButtons('Abrir app', '↗');
+  installed = true; installPrompt = null; setButtons('Abrir app', '↗');
   if (installHelp) installHelp.hidden = true;
 });
-
 if (standalone) setButtons('Abrir app', '↗');
 
 // Theme toggle
 function syncThemeMeta(){
-  if (metaTheme) metaTheme.setAttribute('content', root.getAttribute('data-theme') === 'dark' ? '#0e0f12' : '#f8f6f2');
+  if (metaTheme) metaTheme.setAttribute('content', root.getAttribute('data-theme') === 'dark' ? '#0d0e12' : '#f7f4ee');
 }
 syncThemeMeta();
 if (themeBtn) {
@@ -849,54 +767,57 @@ if (themeBtn) {
   });
 }
 
-// Interactive hero stage
+// Live Courtside Scoreboard simulator
+const sb = { orb: 11, stl: 9, to: 13 };
+const sbExtra = document.getElementById('sbExtra');
+const sbBreakdown = document.getElementById('sbBreakdown');
+const sbLog = document.getElementById('sbLog');
+document.querySelectorAll('[data-sb]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const k = btn.dataset.sb;
+    sb[k] += 1;
+    const extra = (sb.orb + sb.stl) - sb.to;
+    if (sbExtra) {
+      sbExtra.textContent = (extra >= 0 ? '+' : '') + extra;
+      sbExtra.className = 'sb-extra-val num' + (extra < 0 ? ' neg' : '');
+      if (window.gsap) gsap.fromTo(sbExtra, { scale: 1.25 }, { scale: 1, duration: 0.32, ease: 'back.out(2.2)' });
+    }
+    if (sbBreakdown) sbBreakdown.textContent = 'Reb. Of. ' + sb.orb + ' · Robos ' + sb.stl + ' · Pérdidas ' + sb.to;
+    if (sbLog) {
+      sbLog.textContent = k === 'orb'
+        ? '+1 Rebote ofensivo anotado → nueva posesión ganada.'
+        : (k === 'stl' ? '+1 Robo registrado → contraataque y posesión extra.' : '+1 Pérdida anotada → balance actualizado al instante.');
+    }
+  });
+});
+
+// Interactive Screens Stage
 const VIEWS = {
   equipo: {
-    src: 'landing/equipo.webp',
-    alt: 'Vista general de estadísticas del equipo',
+    src: 'landing/equipo.webp', alt: 'Estadísticas del equipo',
     title: 'Toda la temporada del equipo de un vistazo',
     desc: 'Puntos, porcentajes de tiro, faltas, minutos y posesiones extra calculadas automáticamente al importar cada acta PDF de la FBM.',
-    points: [
-      'Importa el acta PDF oficial sin teclear números a mano',
-      'Filtra por tramo, rival o temporada completa en un toque',
-      'Multiequipo separado por categoría y cuerpo técnico'
-    ]
+    points: ['Importa el acta PDF oficial sin teclear números a mano', 'Filtra por tramo, rival o temporada completa en un toque', 'Multiequipo separado por categoría y cuerpo técnico']
   },
   directo: {
-    src: 'landing/directo.webp',
-    alt: 'Modo Directo desde el banquillo',
+    src: 'landing/directo.webp', alt: 'Modo Directo desde el banquillo',
     title: 'Apunta el Directo sin levantar la vista de la pista',
     desc: 'Botones grandes pensados para una sola mano: rebotes ofensivos, robos, tapones y pérdidas registrados en tiempo real.',
-    points: [
-      'Funciona al 100 % sin cobertura dentro del pabellón',
-      'Deshacer inmediato ante cualquier toque accidental',
-      'Fusión segura de eventos si anotan dos personas'
-    ]
+    points: ['Funciona al 100 % sin cobertura dentro del pabellón', 'Deshacer inmediato ante cualquier toque accidental', 'Fusión segura de eventos si anotan dos personas']
   },
   jugadora: {
-    src: 'landing/jugadora.webp',
-    alt: 'Ficha individual de jugadora',
+    src: 'landing/jugadora.webp', alt: 'Ficha individual de jugadora',
     title: 'Ficha individual clara para preparar entrenamientos',
     desc: 'Evolución partido a partido, tiros de campo, tiros libres y balance de posesiones extra sin ruido visual.',
-    points: [
-      'Historial completo y promedios por partido',
-      'Detecta fortalezas en tiro, rebote y defensa',
-      'Lista para revisar en segundos antes o después del partido'
-    ]
+    points: ['Historial completo y promedios por partido', 'Detecta fortalezas en tiro, rebote y defensa', 'Lista para revisar en segundos antes o después del partido']
   },
   compartir: {
-    src: 'landing/compartir.webp',
-    alt: 'Resumen listo para compartir',
+    src: 'landing/compartir.webp', alt: 'Resumen listo para compartir',
     title: 'Comparte el resumen del partido en un toque',
     desc: 'Exporta tarjetas limpias y legibles para enviar al cuerpo técnico o al grupo del equipo sin editar imágenes.',
-    points: [
-      'Formato limpio adaptado a móvil y WhatsApp',
-      'Sin marcas de agua ni publicidad',
-      'Copias de seguridad exportables en JSON cuando quieras'
-    ]
+    points: ['Formato limpio adaptado a móvil y WhatsApp', 'Sin marcas de agua ni publicidad', 'Copias de seguridad exportables en JSON cuando quieras']
   }
 };
-
 const tabs = [...document.querySelectorAll('.preview-tab')];
 const previewImg = document.getElementById('heroPreviewImg');
 const simScreen = document.getElementById('simScreen');
@@ -907,8 +828,7 @@ const stagePoints = document.getElementById('stagePoints');
 let currentView = 'equipo';
 
 function setView(key){
-  const v = VIEWS[key];
-  if (!v) return;
+  const v = VIEWS[key]; if (!v) return;
   currentView = key;
   tabs.forEach(t => t.setAttribute('aria-selected', t.dataset.view === key ? 'true' : 'false'));
   if (simScreen) simScreen.classList.add('swapping');
@@ -920,7 +840,17 @@ function setView(key){
     if (simScreen) simScreen.classList.remove('swapping');
   }, 110);
 }
-tabs.forEach(t => t.addEventListener('click', () => setView(t.dataset.view)));
+tabs.forEach((t, idx) => {
+  t.addEventListener('click', () => setView(t.dataset.view));
+  t.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+      e.preventDefault();
+      const next = tabs[(idx + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+      next.focus();
+      setView(next.dataset.view);
+    }
+  });
+});
 
 // Lightbox
 const lightbox = document.getElementById('lightbox');
@@ -928,60 +858,41 @@ const lightboxImg = document.getElementById('lightboxImg');
 const lightboxCaption = document.getElementById('lightboxCaption');
 const lightboxClose = document.getElementById('lightboxClose');
 let lastFocused = null;
-
 function openLightbox(src, caption){
   if (!lightbox || !lightboxImg) return;
   lastFocused = document.activeElement;
-  lightboxImg.src = src;
-  lightboxImg.alt = caption || '';
+  lightboxImg.src = src; lightboxImg.alt = caption || '';
   if (lightboxCaption) lightboxCaption.textContent = caption || '';
-  lightbox.hidden = false;
-  lightbox.setAttribute('aria-hidden', 'false');
+  lightbox.hidden = false; lightbox.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
   if (lightboxClose) lightboxClose.focus();
 }
 function closeLightbox(){
   if (!lightbox) return;
-  lightbox.hidden = true;
-  lightbox.setAttribute('aria-hidden', 'true');
+  lightbox.hidden = true; lightbox.setAttribute('aria-hidden', 'true');
+  document.body.style.overflow = '';
   if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
 }
 if (simFrame) {
-  simFrame.addEventListener('click', () => {
-    const v = VIEWS[currentView];
-    if (v) openLightbox(v.src, v.title);
-  });
+  simFrame.addEventListener('click', () => { const v = VIEWS[currentView]; if (v) openLightbox(v.src, v.title); });
   simFrame.addEventListener('keydown', e => {
-    if (e.key === 'Enter' || e.key === ' ') {
-      e.preventDefault();
-      const v = VIEWS[currentView];
-      if (v) openLightbox(v.src, v.title);
-    }
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); const v = VIEWS[currentView]; if (v) openLightbox(v.src, v.title); }
   });
 }
-document.querySelectorAll('[data-zoom]').forEach(el => {
-  el.addEventListener('click', () => openLightbox(el.dataset.zoom, el.dataset.caption || ''));
+document.querySelectorAll('.shot').forEach(card => {
+  const trig = card.querySelector('[data-zoom]');
+  if (!trig) return;
+  card.addEventListener('click', () => openLightbox(trig.dataset.zoom, trig.dataset.caption || ''));
 });
 if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
 if (lightbox) lightbox.addEventListener('click', e => { if (e.target === lightbox) closeLightbox(); });
 window.addEventListener('keydown', e => { if (e.key === 'Escape' && lightbox && !lightbox.hidden) closeLightbox(); });
 
-// Header scroll, reveal, and mobile sticky bar
+// Scroll & Mobile sticky bar
 const siteHeader = document.getElementById('siteHeader');
-const onScroll = () => { if (siteHeader) siteHeader.classList.toggle('scrolled', window.scrollY > 18); };
+const onScroll = () => { if (siteHeader) siteHeader.classList.toggle('scrolled', window.scrollY > 14); };
 window.addEventListener('scroll', onScroll, { passive: true });
 onScroll();
-
-const reveals = document.querySelectorAll('.reveal');
-if ('IntersectionObserver' in window) {
-  const io = new IntersectionObserver(entries => {
-    entries.forEach(en => {
-      if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
-    });
-  }, { threshold: 0.12 });
-  reveals.forEach(el => io.observe(el));
-} else {
-  reveals.forEach(el => el.classList.add('in'));
-}
 
 const mobileBar = document.getElementById('mobileBar');
 if ('IntersectionObserver' in window && heroInstallBtn && mobileBar) {
@@ -991,57 +902,46 @@ if ('IntersectionObserver' in window && heroInstallBtn && mobileBar) {
   }, { threshold: 0 }).observe(heroInstallBtn);
 }
 
-// Demo video chapters
+// Video chapters
 const demoVideo = document.getElementById('demoVideo');
 const chapterBtns = [...document.querySelectorAll('.chapter-btn[data-seek]')];
 if (demoVideo && chapterBtns.length) {
-  const setActiveChapter = activeBtn => {
-    chapterBtns.forEach(btn => {
-      if (btn === activeBtn) btn.setAttribute('aria-current', 'true');
-      else btn.removeAttribute('aria-current');
-    });
-  };
-  chapterBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      const t = parseFloat(btn.dataset.seek || '0');
-      if (Number.isFinite(t)) {
-        demoVideo.currentTime = t;
-        demoVideo.play().catch(() => {});
-        setActiveChapter(btn);
-      }
-    });
-  });
+  const setActive = activeBtn => chapterBtns.forEach(b => b === activeBtn ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'));
+  chapterBtns.forEach(btn => btn.addEventListener('click', () => {
+    const t = parseFloat(btn.dataset.seek || '0');
+    if (Number.isFinite(t)) { demoVideo.currentTime = t; demoVideo.play().catch(() => {}); setActive(btn); }
+  }));
   demoVideo.addEventListener('timeupdate', () => {
-    const t = demoVideo.currentTime;
-    let match = chapterBtns[0];
-    for (const btn of chapterBtns) {
-      if (t + 0.15 >= parseFloat(btn.dataset.seek || '0')) match = btn;
-    }
-    setActiveChapter(match);
+    const t = demoVideo.currentTime; let match = chapterBtns[0];
+    for (const btn of chapterBtns) if (t + 0.15 >= parseFloat(btn.dataset.seek || '0')) match = btn;
+    setActive(match);
   });
 }
+
+// Progressive GSAP animations (hero stays 100% visible at frame 0)
+window.addEventListener('load', () => {
+  if (!window.gsap || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (window.ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
+  gsap.from('.scoreboard', { y: 12, duration: 0.48, ease: 'power3.out', clearProps: 'transform' });
+  if (window.ScrollTrigger) {
+    gsap.utils.toArray('.gs-reveal').forEach(el => {
+      gsap.from(el, { y: 18, duration: 0.45, ease: 'power2.out', clearProps: 'transform', scrollTrigger: { trigger: el, start: 'top 90%', once: true } });
+    });
+  }
+});
 
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('./sw.js?v=12.3', { scope: './', updateViaCache: 'none' }).catch(() => {});
 }
 if (!standalone && typeof navigator.getInstalledRelatedApps === 'function') {
   navigator.getInstalledRelatedApps().then(apps => {
-    if (Array.isArray(apps) && apps.length) {
-      installed = true;
-      setButtons('Abrir app', '↗');
-    }
+    if (Array.isArray(apps) && apps.length) { installed = true; setButtons('Abrir app', '↗'); }
   }).catch(() => {});
 }
 
 window.__INSTALL_LANDING__ = {
-  install,
-  getPrompt: () => installPrompt,
-  showHelp,
-  setButtons,
-  simulateInstalled: () => {
-    installed = true;
-    setButtons('Abrir app', '↗');
-  }
+  install, getPrompt: () => installPrompt, showHelp, setButtons,
+  simulateInstalled: () => { installed = true; setButtons('Abrir app', '↗'); }
 };
 </script>
 </body>
