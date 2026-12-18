@@ -1,8 +1,8 @@
-const CACHE='estadisticas-v12.3-20261217r1';
-const CORE=['./','./index.html','./styles.css?v=12.3','./app.js?v=12.3','./config.js?v=12.3','./manifest.json?v=12.6'];
+const CACHE='estadisticas-v12.3-20261218r2';
+const CORE=['./','./index.html','./styles.css?v=20261218r1','./app.js?v=20261218r1','./config.js?v=12.3','./manifest.json?v=12.6'];
 const OPTIONAL=['./qr.js?v=12.3','./assets/jszip.min.js','./instalar.html','./landing/equipo.webp','./assets/icon-192.png?v=12.4','./assets/icon-512.png?v=12.4','./assets/icon-maskable-512.png?v=12.4'];
 const STATIC_RE=/\.(css|js|png|webp|svg|json|woff2?)$/i;
-self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE).then(()=>Promise.allSettled(OPTIONAL.slice(0,2).map(a=>c.add(a))))).then(()=>self.skipWaiting())));
+self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE.map(u=>new Request(u,{cache:'reload'}))).then(()=>Promise.allSettled(OPTIONAL.slice(0,2).map(a=>c.add(a))))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('estadisticas-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('message',e=>{if(e.data==='SKIP_WAITING')self.skipWaiting();});
 self.addEventListener('fetch',e=>{
