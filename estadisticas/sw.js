@@ -1,4 +1,4 @@
-const CACHE='estadisticas-v12.3-20261218r4';
+const CACHE='estadisticas-v12.3-20261222r1';
 const CORE=['./','./index.html','./styles.css?v=20261218r3','./app.js?v=20261218r3','./config.js?v=12.3','./manifest.json?v=12.6'];
 const OPTIONAL=['./qr.js?v=12.3','./assets/jszip.min.js','./instalar.html','./landing/equipo.webp','./assets/icon-192.png?v=12.4','./assets/icon-512.png?v=12.4','./assets/icon-maskable-512.png?v=12.4'];
 const STATIC_RE=/\.(css|js|png|webp|svg|json|woff2?)$/i;
