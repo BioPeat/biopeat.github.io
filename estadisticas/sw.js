@@ -1,6 +1,6 @@
-const CACHE='estadisticas-v12.3-20261223r2';
-const CORE=['./','./index.html','./styles.css?v=20261223r2','./app.js?v=20261223r2','./config.js?v=12.3','./manifest.json?v=12.6'];
-const OPTIONAL=['./acta-pdf.js?v=20261223r2','./qr.js?v=12.3','./assets/jszip.min.js','./instalar.html','./landing/equipo.webp','./assets/icon-192.png?v=12.4','./assets/icon-512.png?v=12.4','./assets/icon-maskable-512.png?v=12.4'];
+const CACHE='estadisticas-v12.3-20261223r3';
+const CORE=['./','./index.html','./styles.css?v=20261223r3','./app.js?v=20261223r3','./config.js?v=12.3','./manifest.json?v=12.6'];
+const OPTIONAL=['./acta-pdf.js?v=20261223r3','./qr.js?v=12.3','./assets/jszip.min.js','./instalar.html','./landing/equipo.webp','./assets/icon-192.png?v=12.4','./assets/icon-512.png?v=12.4','./assets/icon-maskable-512.png?v=12.4'];
 const STATIC_RE=/\.(css|js|png|webp|svg|json|woff2?)$/i;
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE.map(u=>new Request(u,{cache:'reload'}))).then(()=>Promise.allSettled(OPTIONAL.slice(0,3).map(a=>c.add(a))))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('estadisticas-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
