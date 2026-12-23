@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Estadísticas · La app de baloncesto para el banquillo</title>
-<meta name="description" content="Importa el Excel del acta de la FBM y apunta robos, pérdidas y rebotes desde el banquillo. Gratis, sin registro y sin cobertura.">
+<meta name="description" content="Importa el acta de la FBM en Excel o PDF y mira tus estadísticas, también las avanzadas. Gratis, sin registro y sin cobertura.">
 <meta name="theme-color" content="#c01f2e">
 <meta name="color-scheme" content="light">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Estadísticas · La app de baloncesto para el banquillo">
-<meta property="og:description" content="Importa el Excel del acta de la FBM y apunta el partido desde el banquillo. Gratis y sin registro.">
+<meta property="og:description" content="Importa el acta de la FBM en Excel o PDF y mira tus estadísticas, también las avanzadas. Gratis y sin registro.">
 <meta property="og:image" content="https://biopeat.github.io/estadisticas/assets/icon-512.png">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
 <link rel="manifest" href="manifest.json?v=12.6">
@@ -102,6 +102,20 @@ h1{font-size:66px;font-size:clamp(58px,18.4vw,150px);line-height:.93}
 .under{display:flex;justify-content:space-between;width:100%;max-width:440px;margin:8px auto 0;font-weight:700;font-size:16px}
 .under span{transition:opacity .25s}
 
+/* Acta corta o amplia: lo que cambia */
+.wide{background:var(--ink);color:#fff;padding:62px 0 60px}.wide :focus-visible{outline-color:#fff}
+.wide .sub{margin-top:14px;font-size:19px;max-width:30em}
+.wide .seg{border-color:#fff;color:var(--ink);--c:#c01f2e}
+.words{list-style:none;margin:26px 0 0;padding:0;display:flex;flex-wrap:wrap;font:900 40px/1.02 var(--disp);text-transform:uppercase}
+.words li{margin-right:15px;transition:color .3s}.words .m{color:var(--ball)}.short-acta .words .m{color:rgba(255,255,255,.34)}
+.duo{display:grid;margin-top:20px}.duo>*{grid-area:1/1;transition:opacity .3s,visibility 0s}
+.duo .rest{font-size:19px;opacity:0;visibility:hidden}.short-acta .rest{opacity:1;visibility:visible}.short-acta .vs{opacity:0;visibility:hidden}
+.vs li{padding:13px 0 14px;border-top:2px solid rgba(255,255,255,.22)}.vs{list-style:none;margin:0;padding:0}
+.vs h3{display:flex;justify-content:space-between;align-items:center;font:700 18px/1.2 var(--body);text-transform:none}.vs em{flex:none;margin-left:10px;padding:4px 11px;border-radius:6px;background:#157a55;font:700 15px/1.2 var(--body)}
+.vs small{display:block;font-size:16px;color:#e5cfd1}.vs div{display:flex;align-items:center;margin-top:7px;font-weight:700;font-size:16px;line-height:1}
+.vs div span{width:76px}.vs div i{flex:1;height:12px;border-radius:3px;background:rgba(255,255,255,.14);overflow:hidden}.vs div u{display:block;height:100%;background:var(--c);transform-origin:0 0;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.short-acta .vs u{transform:scaleX(0)}.vs div b{width:62px;text-align:right;font:900 30px/.9 var(--disp);color:var(--c)}
+
 /* Mapa */
 .map{padding:62px 0 66px;color:var(--ink);border-top:7px solid var(--ink);border-bottom:7px solid var(--ink)}
 .map .sub{margin-top:14px;font-size:19px;font-weight:500;max-width:30em}
@@ -141,7 +155,7 @@ h1{font-size:66px;font-size:clamp(58px,18.4vw,150px);line-height:.93}
 .mini:active{transform:scale(.96)}
 .mini video{display:block;width:100%;height:100%;object-fit:cover}
 .mini svg{position:absolute;left:50%;top:50%;width:38px;height:38px;margin:-19px}
-.dock{display:flex}.dv{position:relative;flex:none;width:52px;height:52px;margin-left:10px;border-radius:8px;overflow:hidden;background:#0d1729 url(landing/mini.webp) center/cover}
+.dock{display:flex}.dv{position:relative;flex:none;width:52px;height:52px;margin-left:10px;border-radius:8px;overflow:hidden;background:#0d1729 url(landing/mini.webp?v=3) center/cover}
 .dv svg{position:absolute;left:50%;top:50%;width:28px;height:28px;margin:-14px}
 .full{position:fixed;top:0;right:0;bottom:0;left:0;z-index:85;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#1b0507;padding:10px 14px;padding-bottom:calc(12px + env(safe-area-inset-bottom,0px));animation:up .24s cubic-bezier(.2,.8,.2,1)}
 .full .fv{position:relative;flex:1;min-height:0;width:100%}
@@ -216,7 +230,7 @@ footer a{display:inline-block;padding:10px 0}
   .game{width:100%;max-width:640px;padding:0 32px}
   .game h2{font-size:44px}.mid{font-size:104px;line-height:96px;height:96px;margin-top:-54px;width:160px;margin-left:-80px}
   .pads{margin-top:14px}.pad{min-height:88px;font-size:20px;padding:10px 20px}.pad b{font-size:58px}
-  .map,.shots,.why,.vid,.inst,.faq{padding-top:104px}.map,.vid,.inst{padding-bottom:104px}
+  .wide,.map,.shots,.why,.vid,.inst,.faq{padding-top:104px}.wide,.map,.vid,.inst{padding-bottom:104px}
   .two{display:grid;grid-template-columns:1fr 1fr;grid-gap:72px;align-items:center}
   .pin{padding:40px 0}.pin .two{display:grid;align-items:center}.cw{height:100%;max-height:680px;margin:0}.acta .txt p{font-size:20px;margin-top:20px}.tiro{max-width:none;margin:0}
   .half{margin:0}.zones b{font-size:84px}.zones{margin-top:18px}
@@ -252,10 +266,10 @@ footer a{display:inline-block;padding:10px 0}
     </div>
     <div class="pitch">
       <h1>Tu equipo en datos, desde el banquillo</h1>
-      <p class="lead">Importa el Excel del acta de la FBM y apunta con un toque lo que el acta no trae: robos, pérdidas y rebotes de ataque.</p>
+      <p class="lead">Importa el acta de la FBM, en Excel o PDF, y mira qué decide tus partidos. Lo que falte, lo apuntas con un toque.</p>
       <div class="go"><div class="acts">
         <button type="button" class="btn" id="install" data-install><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg><span>Instalar gratis</span></button>
-        <a class="alt" id="openApp" href="./?from=landing">Abrir en el navegador</a></div><a class="mini" id="mini" href="#video" data-video aria-label="Ver el vídeo de medio minuto"><video id="mini-v" muted loop playsinline webkit-playsinline preload="none" poster="landing/mini.webp" src="landing/mini.mp4" tabindex="-1" aria-hidden="true"></video><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#c01f2e"/><path d="M16 12v16l13-8z" fill="#fff"/></svg></a>
+        <a class="alt" id="openApp" href="./?from=landing">Abrir en el navegador</a></div><a class="mini" id="mini" href="#video" data-video aria-label="Ver el vídeo de la app"><video id="mini-v" muted loop playsinline webkit-playsinline preload="none" poster="landing/mini.webp?v=3" src="landing/mini.mp4?v=3" tabindex="-1" aria-hidden="true"></video><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#c01f2e"/><path d="M16 12v16l13-8z" fill="#fff"/></svg></a>
       </div>
     </div>
   </div>
@@ -293,11 +307,11 @@ footer a{display:inline-block;padding:10px 0}
 <section class="acta" id="como-funciona"><div class="pin"><div class="w two">
   <div class="txt">
     <h2>Del Excel a esto. Sin teclear.</h2>
-    <p>Es la misma acta. Elige el archivo y la app monta la ficha del partido, comprobando que los totales cuadren.</p>
+    <p>Es la misma acta. Elige el archivo, en Excel o en PDF, y la app monta la ficha del partido, comprobando que los totales cuadren.</p>
   </div>
   <div class="cw">
     <div class="cmp" id="cmp">
-      <img src="landing/acta.webp" width="780" height="1700" alt="Ficha del partido en la app: 54–71, victoria, con minutos, puntos y tiros de cada jugadora">
+      <img src="landing/acta.webp?v=3" width="780" height="1700" alt="Ficha del partido en la app: 54–71, victoria, con minutos, puntos y tiros de cada jugadora">
       <div class="xls" id="xls" aria-hidden="true"><table id="sheetTable"></table></div>
       <div class="hand" id="hand"><i></i><svg viewBox="0 0 34 34" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9l-8 8 8 8M22 9l8 8-8 8"/></svg></div>
       <input type="range" id="cut" min="4" max="96" value="50" aria-label="Comparar el acta en Excel con la app"><div class="k"></div>
@@ -305,6 +319,21 @@ footer a{display:inline-block;padding:10px 0}
     <div class="under"><span id="uL">El Excel del acta</span><span id="uR">El acta en la app</span></div>
   </div>
 </div></div></section>
+
+<section class="wide" id="actas"><div class="w two">
+  <div>
+    <h2 class="rv">Cuanto más trae el acta, más te cuenta</h2>
+    <p class="sub">La app reconoce sola cada acta y abre todo lo que se puede calcular con ella.</p>
+    <div class="seg" id="wseg"><button type="button" data-w="0" aria-pressed="false">Acta corta</button><button type="button" data-w="1" aria-pressed="true">Acta amplia</button></div>
+  </div>
+  <div id="wbox">
+    <ul class="words"><li>Minutos</li><li>Puntos</li><li>Canastas</li><li>Faltas</li><li class="m">Tiros fallados</li><li class="m">Rebotes</li><li class="m">Asistencias</li><li class="m">Robos</li><li class="m">Pérdidas</li><li class="m">Tapones</li></ul>
+    <div class="duo">
+      <ul class="vs"><li><h3>Tiro efectivo<em>Vas mejor</em></h3><small>Acierto en tiros, contando que el triple vale más</small><div style="--c:#ff9142"><span>Tú</span><i><u style="width:48%"></u></i><b class="num">48%</b></div><div style="--c:#9cc3f0"><span>Rival</span><i><u style="width:40%"></u></i><b class="num">40%</b></div></li><li><h3>Rebote ofensivo<em>Vas mejor</em></h3><small>De los tiros que fallas, los que recuperas</small><div style="--c:#ff9142"><span>Tú</span><i><u style="width:33%"></u></i><b class="num">33%</b></div><div style="--c:#9cc3f0"><span>Rival</span><i><u style="width:24%"></u></i><b class="num">24%</b></div></li><li><h3>Ataques perdidos<em>Vas mejor</em></h3><small>Ataques que acaban en pérdida. Menos es mejor</small><div style="--c:#ff9142"><span>Tú</span><i><u style="width:17%"></u></i><b class="num">17%</b></div><div style="--c:#9cc3f0"><span>Rival</span><i><u style="width:21%"></u></i><b class="num">21%</b></div></li></ul>
+      <p class="rest">Los robos, las pérdidas y los rebotes los apuntas tú en el Directo, y la app los une con el acta.</p>
+    </div>
+  </div>
+</div></section>
 
 <section class="map floor" id="mapas"><div class="w two">
   <div>
@@ -327,10 +356,10 @@ footer a{display:inline-block;padding:10px 0}
 <section class="shots" id="pantallas">
   <div class="w"><h2 class="rv">Así se ve por dentro</h2></div>
   <div class="rail" tabindex="0" aria-label="Pantallas de la app">
-    <article class="shot"><div><h3>La temporada</h3><p>Balance, racha y cada marcador en una gráfica.</p></div><div class="ph"><img src="landing/equipo.webp" width="780" height="1560" alt="Resumen de la temporada" loading="lazy"></div></article>
-    <article class="shot"><div><h3>El Directo</h3><p>Botones enormes, por cuartos y con deshacer.</p></div><div class="ph"><img src="landing/directo.webp" width="780" height="1688" alt="Directo con botones de robo, pérdida y rebotes" loading="lazy"></div></article>
-    <article class="shot"><div><h3>Cada jugadora</h3><p>Medias, minutos, robos y evolución de cada una.</p></div><div class="ph"><img src="landing/jugadora.webp" width="780" height="1500" alt="Ficha individual con medias por partido" loading="lazy"></div></article>
-    <article class="shot"><div><h3>Tú y el rival</h3><p>Más de una docena de datos cara a cara, partido a partido.</p></div><div class="ph"><img src="landing/cifras.webp" width="780" height="1560" alt="Comparación con el rival en robos, rebotes y posesiones extra" loading="lazy"></div></article>
+    <article class="shot"><div><h3>La temporada</h3><p>Balance, racha y cada marcador en una gráfica.</p></div><div class="ph"><img src="landing/equipo.webp?v=3" width="780" height="1560" alt="Resumen de la temporada" loading="lazy"></div></article>
+    <article class="shot"><div><h3>El Directo</h3><p>Para actas cortas: botones enormes, por cuartos y con deshacer.</p></div><div class="ph"><img src="landing/directo.webp" width="780" height="1688" alt="Directo con botones de robo, pérdida y rebotes" loading="lazy"></div></article>
+    <article class="shot"><div><h3>Cada jugadora</h3><p>Sus medias, desde dónde anota y qué puesto ocupa en el equipo.</p></div><div class="ph"><img src="landing/jugadora.webp?v=3" width="780" height="1500" alt="Ficha individual con el acierto por zonas y la comparación con el equipo" loading="lazy"></div></article>
+    <article class="shot"><div><h3>Tú y el rival</h3><p>Una barra por equipo y un veredicto claro: vas mejor, parecido o peor.</p></div><div class="ph"><img src="landing/cifras.webp?v=3" width="780" height="1560" alt="Estadísticas avanzadas: acierto por zonas y comparación con el rival" loading="lazy"></div></article>
   </div>
 </section>
 
@@ -347,9 +376,9 @@ footer a{display:inline-block;padding:10px 0}
 </div></section>
 
 <section class="vid" id="video"><div class="w two">
-  <div class="hd"><h2 class="rv">Mírala en medio minuto</h2><p>Toca un momento para ir directo a él.</p></div>
-  <div class="film"><video id="vid" controls muted loop playsinline webkit-playsinline preload="none" poster="landing/demo-poster.webp?v=2" width="720" height="1280" src="landing/demo.mp4?v=2" aria-label="Vídeo de Estadísticas en uso, sin sonido"></video><button type="button" id="vid-b" hidden><svg viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="42" fill="#fff"/><path d="M34 25v34l27-17z" fill="#2b080c"/></svg></button><i id="vid-p"></i></div>
-  <div class="chap" id="chap"><button type="button" data-t="2.3" aria-pressed="false">Directo</button><button type="button" data-t="8.1" aria-pressed="false">Acta</button><button type="button" data-t="13.0" aria-pressed="false">Jugadoras</button><button type="button" data-t="18.0" aria-pressed="false">Mapas</button><button type="button" data-t="22.4" aria-pressed="false">Temporada</button></div>
+  <div class="hd"><h2 class="rv">Mírala en marcha</h2><p>Toca un momento para ir directo a él.</p></div>
+  <div class="film"><video id="vid" controls muted loop playsinline webkit-playsinline preload="none" poster="landing/demo-poster.webp?v=3" width="720" height="1280" src="landing/demo.mp4?v=3" aria-label="Vídeo de Estadísticas en uso, sin sonido"></video><button type="button" id="vid-b" hidden><svg viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="42" fill="#fff"/><path d="M34 25v34l27-17z" fill="#2b080c"/></svg></button><i id="vid-p"></i></div>
+  <div class="chap" id="chap"><button type="button" data-t="2.3" aria-pressed="false">Acta</button><button type="button" data-t="8.4" aria-pressed="false">Avanzadas</button><button type="button" data-t="15.6" aria-pressed="false">Jugadoras</button><button type="button" data-t="20.6" aria-pressed="false">Directo</button><button type="button" data-t="25.4" aria-pressed="false">Mapas</button><button type="button" data-t="29.0" aria-pressed="false">Temporada</button></div>
 </div></section>
 
 <section class="inst floor" id="instalar"><div class="w two">
@@ -366,8 +395,9 @@ footer a{display:inline-block;padding:10px 0}
 <section class="faq" id="preguntas"><div class="w">
   <h2 class="rv">Dudas rápidas</h2>
   <div class="list">
-    <details><summary>¿Qué archivo necesito?</summary><p>El Excel (.xlsx) de estadísticas del partido que publica la FBM, la Federación de Baloncesto de Madrid. Puedes importar varios a la vez.</p></details>
-    <details><summary>¿Puedo empezar sin el acta?</summary><p>Sí. Importa tu plantilla, apunta el Directo y, cuando llegue el acta, la app une las dos cosas.</p></details>
+    <details><summary>¿Qué archivo necesito?</summary><p>Las estadísticas del partido que publica la FBM, la Federación de Baloncesto de Madrid, en Excel (.xlsx) o en PDF. Puedes importar varias a la vez.</p></details>
+    <details><summary>¿Qué cambia si el acta es corta o amplia?</summary><p>Las cortas traen minutos, puntos, canastas y faltas. Las amplias añaden tiros fallados, rebotes, asistencias, robos, pérdidas y tapones, y con ellas aparecen las estadísticas avanzadas. La app lo reconoce sola y nunca enseña un dato que tu acta no tenga.</p></details>
+    <details><summary>¿Puedo empezar sin el acta?</summary><p>Sí. Importa tu plantilla, apunta el Directo y, cuando llegue el acta, la app une las dos cosas. Si el acta es amplia, manda el acta.</p></details>
     <details><summary>¿Sirve para equipos masculinos y femeninos?</summary><p>Sí. La app adapta los textos a cada equipo.</p></details>
     <details><summary>¿Por qué no está en la App Store ni en Google Play?</summary><p>Porque se instala desde el navegador. En iPhone: Compartir y «Añadir a pantalla de inicio». Ocupa muy poco y se actualiza sola.</p></details>
     <details><summary>¿Y si cambio de móvil?</summary><p>Exporta una copia y restáurala en el nuevo, o abre allí el enlace de tu equipo.</p></details>
@@ -376,7 +406,7 @@ footer a{display:inline-block;padding:10px 0}
 </main>
 <footer><div class="w"><a href="./?from=landing">Abrir Estadísticas en el navegador</a></div></footer>
 
-<div class="dock" id="mobileBar"><button type="button" class="btn" id="installSticky" data-install><span>Instalar gratis</span></button><a class="dv" href="#video" data-video aria-label="Ver el vídeo de medio minuto"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#c01f2e"/><path d="M16 12v16l13-8z" fill="#fff"/></svg></a></div>
+<div class="dock" id="mobileBar"><button type="button" class="btn" id="installSticky" data-install><span>Instalar gratis</span></button><a class="dv" href="#video" data-video aria-label="Ver el vídeo de la app"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#c01f2e"/><path d="M16 12v16l13-8z" fill="#fff"/></svg></a></div>
 
 <div class="full" id="full" role="dialog" aria-modal="true" aria-label="Vídeo de Estadísticas" hidden>
   <div class="fv"><video id="full-v" muted playsinline webkit-playsinline preload="none"></video><button type="button" class="tap" id="full-t"><svg viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="42" fill="#c01f2e"/><path d="M34 25v34l27-17z" fill="#fff"/></svg></button><button type="button" class="bye" id="full-x" aria-label="Cerrar">×</button></div>
@@ -418,17 +448,30 @@ footer a{display:inline-block;padding:10px 0}
   court();
 
   /* ---- Acta de ejemplo (nombres inventados) ---- */
-  var R=[['4','RAMOS VEGA, LUCIA','31:20','17','5/5','1/1','4/6','2'],['5','SOTO MARIN, NORA','28:04','12','3/3','2/2','0/0','3'],['7','VIDAL CANO, ALMA','24:41','9','3/3','0/0','3/4','1'],['8','LEON PRATS, INES','22:15','8','4/4','0/0','0/2','4'],['9','CRUZ BRAVO, VERA','21:37','10','2/2','2/2','0/0','2'],['11','GIL SERNA, OLIVIA','18:52','6','3/3','0/0','0/0','3'],['12','MORA PUIG, JIMENA','17:09','4','1/1','0/0','2/2','1'],['14','REY LUNA, CLARA','14:26','3','0/0','1/1','0/1','2'],['20','NIETO SALA, ELIA','12:18','2','1/1','0/0','0/0','0'],['23','PARRA RIOS, MARA','09:18','0','0/0','0/0','0/0','1']];
-  var PM=[14,12,9,11,16,5,6,4,7,1],VAL=[14,11,8,4,9,5,4,1,2,0];
+  var R=[['4','RAMOS VEGA, LUCIA','25:24',10,'3/7','1/1','1/4',3,0,3,1,3,2,0,0,2,3,9,10],
+    ['5','SOTO MARIN, NORA','21:07',7,'2/5','1/3','0/0',3,1,4,2,3,0,0,0,1,0,10,6],
+    ['7','VIDAL CANO, ALMA','23:21',7,'2/6','0/0','3/3',2,4,6,0,1,1,0,1,4,2,6,14],
+    ['8','LEON PRATS, INES','19:52',4,'2/8','0/2','0/0',4,2,6,2,0,1,1,0,1,1,4,7],
+    ['9','CRUZ BRAVO, VERA','19:49',10,'3/6','1/3','1/1',2,1,3,1,0,1,0,0,3,3,8,6],
+    ['11','GIL SERNA, OLIVIA','20:57',3,'1/2','0/3','1/2',2,2,4,2,2,2,0,0,1,4,7,12],
+    ['12','MORA PUIG, JIMENA','19:23',5,'1/2','0/0','3/3',4,1,5,2,2,1,2,1,3,2,12,6],
+    ['14','REY LUNA, CLARA','19:11',14,'4/4','2/3','0/0',5,0,5,0,0,2,0,0,0,0,16,8],
+    ['20','NIETO SALA, ELIA','15:40',5,'2/3','0/1','1/3',2,0,2,1,0,1,0,0,0,1,4,8],
+    ['23','PARRA RIOS, MARA','15:13',6,'3/4','0/0','0/2',2,1,3,2,1,0,0,1,1,2,9,8]],TOT=['','TOTALES','200:00',71,'23/47','5/16','10/18',29,12,41,13,12,11,3,3,16,18,85,0];
   var row=function(a,c){return '<tr'+(c?' class="'+c+'"':'')+'>'+a.map(function(x){return '<td><span>'+x+'</span></td>';}).join('')+'</tr>';};
   var per=function(s){var p=s.split('/');return +p[1]?Math.round(p[0]/p[1]*100):0;},blank=function(a){while(a.length<22)a.push('&nbsp;');return a;};
+  var line=function(r){return r.slice(0,5).concat(per(r[4]),r[5],per(r[5]),r[6],per(r[6]),r.slice(7));};
   $('sheetTable').innerHTML='<colgroup>'+[3.4,18].concat(Array(21).join('5,').slice(0,-1).split(',')).map(function(w){return '<col style="width:'+w+'em">';}).join('')+'</colgroup><tr class="file"><td colspan="22"><span>estadisticaPartido.xlsx</span></td></tr>'
     +row(blank(['','FEDERACIÓN DE BALONCESTO']),'pre')+row(blank([]),'pre')+row(blank(['','Estadísticas']),'pre')+row(blank(['','C.B. ENCINAR']),'pre')
     +row(['Num.','Nombre','MIN','PTS','A/I','%','A/I','%','A/I','%','DEF','OF','Tot.','AST','REC','PER','TC','TR','FC','FR','VAL','+/-'],'pre hd')
-    +R.map(function(r,i){return row([r[0],r[1],r[2],r[3],r[4],per(r[4]),r[5],per(r[5]),r[6],per(r[6]),0,0,0,0,0,0,0,0,r[7],0,VAL[i],PM[i]]);}).join('')+row(blank(['','TOTALES','200:00','71','22/22','100','6/6','100','9/15','60']),'hd');
+    +R.map(function(r){return row(line(r));}).join('')+row(line(TOT),'hd');
   var cw=0,mine=false;
   function cut(v){var c='inset(0 '+(100-v).toFixed(2)+'% 0 0)';$('xls').style.webkitClipPath=c;$('xls').style.clipPath=c;$('hand').style.transform='translateX('+(cw*v/100).toFixed(1)+'px)';$('uL').style.opacity=v<14?.35:1;$('uR').style.opacity=v>86?.35:1;}
   $('cut').addEventListener('input',function(){mine=true;cut(+this.value);});
+
+  /* ---- Acta corta o amplia ---- */
+  function wide(on){$('wbox').className=on?'':'short-acta';all('#wseg button').forEach(function(b){b.setAttribute('aria-pressed',String((b.getAttribute('data-w')==='1')===on));});}
+  var wtap=false;all('#wseg button').forEach(function(b){b.addEventListener('click',function(){wtap=true;wide(b.getAttribute('data-w')==='1');});});
 
   /* ---- Mapa de ejemplo ---- */
   var seed=7,rnd=function(){seed=(seed*16807)%2147483647;return seed/2147483647;};
@@ -581,6 +624,7 @@ footer a{display:inline-block;padding:10px 0}
     if(!calm){
       var ro=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target);}});},{rootMargin:'0px 0px -14% 0px'});
       all('.rv').forEach(function(e){ro.observe(e);});
+      wide(false);new IntersectionObserver(function(e,o){if(e[e.length-1].isIntersecting){o.disconnect();setTimeout(function(){if(!wtap)wide(true);},900);}},{threshold:.25}).observe($('wbox'));
       new IntersectionObserver(function(e,o){if(e[e.length-1].isIntersecting){$('mapas').classList.add('in');o.disconnect();}},{threshold:.4}).observe($('half'));
     }
   }
