@@ -11,7 +11,7 @@
 <meta property="og:title" content="Estadísticas · La app de baloncesto para el banquillo">
 <meta property="og:description" content="Importa el acta de la FBM en Excel o PDF y mira tus estadísticas, también las avanzadas. Gratis y sin registro.">
 <meta property="og:image" content="https://biopeat.github.io/estadisticas/assets/icon-512.png">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
 <link rel="manifest" href="manifest.json?v=12.6">
 <link rel="icon" type="image/png" href="assets/icon-192.png?v=12.4">
 <link rel="apple-touch-icon" href="assets/icon-192.png?v=12.4">
@@ -558,6 +558,16 @@ footer a{display:inline-block;padding:10px 0}
   all('[data-install]').forEach(function(b){b.addEventListener('click',install);});
   if(inApp&&!standalone){$('inapp').hidden=false;$('inappTxt').textContent='Para instalarla, ábrela en '+(iOS?'Safari.':'Chrome.');$('inappGo').addEventListener('click',install);}
 
+  /* ---- Cloudflare Pages no sirve trozos de vídeo: sin ellos no se puede saltar (ni reproducir en iPhone), así que se baja entero ---- */
+  function whole(v,t){
+    if(v.whole||!window.fetch||!window.URL)return;v.whole=true;
+    fetch(v.currentSrc||v.src).then(function(r){if(!r.ok)throw 0;return r.blob();}).then(function(b){
+      v.addEventListener('loadedmetadata',function f(){v.removeEventListener('loadedmetadata',f);if(t)v.currentTime=t;var p=v.play();if(p&&p.catch)p.catch(function(){});});
+      v.src=URL.createObjectURL(b);
+    }).catch(function(){v.whole=false;});
+  }
+  ['vid','mini-v','full-v'].forEach(function(i){var v=$(i);v.addEventListener('error',function(){whole(v,0);});});
+
   /* ---- Vídeo: arranca solo al verse, se para al salir y los capítulos saltan a su momento ---- */
   (function(){
     var v=$('vid'),b=$('vid-b'),bar=$('vid-p'),ch=all('#chap button'),held=calm||!!(navigator.connection&&navigator.connection.saveData),seen=false,now=-1;
@@ -575,7 +585,7 @@ footer a{display:inline-block;padding:10px 0}
     v.addEventListener('timeupdate',mark);v.addEventListener('seeked',mark);
     b.addEventListener('click',function(){held=!v.paused;if(held)v.pause();else play();});
     ch.forEach(function(c){c.addEventListener('click',function(){
-      var t=+c.getAttribute('data-t')+.3,go=function(){try{v.currentTime=t;}catch(e){}};
+      var t=+c.getAttribute('data-t')+.3,go=function(){var s=v.seekable;if(!s.length||s.end(s.length-1)<t){whole(v,t);return;}try{v.currentTime=t;}catch(e){}};
       held=false;if(v.readyState)go();else v.addEventListener('loadedmetadata',function f(){v.removeEventListener('loadedmetadata',f);go();});play();
     });});
     if('IntersectionObserver' in window)new IntersectionObserver(function(e){seen=e[e.length-1].isIntersecting;if(!seen)v.pause();else if(!held)play();},{threshold:.45}).observe(v);
