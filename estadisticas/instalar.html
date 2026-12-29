@@ -311,7 +311,7 @@ footer a{display:inline-block;padding:10px 0}
   </div>
   <div class="cw">
     <div class="cmp" id="cmp">
-      <img src="landing/acta.webp?v=4" width="780" height="1700" alt="Ficha del partido en la app: 54–71, victoria, con minutos, puntos y tiros de cada jugador">
+      <img src="landing/acta.webp?v=4" width="780" height="1700" loading="lazy" decoding="async" alt="Ficha del partido en la app: 54–71, victoria, con minutos, puntos y tiros de cada jugador">
       <div class="xls" id="xls" aria-hidden="true"><table id="sheetTable"></table></div>
       <div class="hand" id="hand"><i></i><svg viewBox="0 0 34 34" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9l-8 8 8 8M22 9l8 8-8 8"/></svg></div>
       <input type="range" id="cut" min="4" max="96" value="50" aria-label="Comparar el acta en Excel con la app"><div class="k"></div>
@@ -356,10 +356,10 @@ footer a{display:inline-block;padding:10px 0}
 <section class="shots" id="pantallas">
   <div class="w"><h2 class="rv">Así se ve por dentro</h2></div>
   <div class="rail" tabindex="0" aria-label="Pantallas de la app">
-    <article class="shot"><div><h3>La temporada</h3><p>Balance, racha y cada marcador en una gráfica.</p></div><div class="ph"><img src="landing/equipo.webp?v=4" width="780" height="1560" alt="Resumen de la temporada" loading="lazy"></div></article>
-    <article class="shot"><div><h3>El Directo</h3><p>Para actas cortas: botones enormes, por cuartos y con deshacer.</p></div><div class="ph"><img src="landing/directo.webp?v=4" width="780" height="1688" alt="Directo con botones de robo, pérdida y rebotes" loading="lazy"></div></article>
-    <article class="shot"><div><h3>Cada jugador</h3><p>Sus medias, desde dónde anota y qué puesto ocupa en el equipo.</p></div><div class="ph"><img src="landing/jugadora.webp?v=4" width="780" height="1500" alt="Ficha individual con el acierto por zonas y la comparación con el equipo" loading="lazy"></div></article>
-    <article class="shot"><div><h3>Tú y el rival</h3><p>Una barra por equipo y un veredicto claro: vas mejor, parecido o peor.</p></div><div class="ph"><img src="landing/cifras.webp?v=4" width="780" height="1560" alt="Estadísticas avanzadas: acierto por zonas y comparación con el rival" loading="lazy"></div></article>
+    <article class="shot"><div><h3>La temporada</h3><p>Balance, racha y cada marcador en una gráfica.</p></div><div class="ph"><img src="landing/equipo.webp?v=4" width="780" height="1560" alt="Resumen de la temporada" loading="lazy" decoding="async"></div></article>
+    <article class="shot"><div><h3>El Directo</h3><p>Para actas cortas: botones enormes, por cuartos y con deshacer.</p></div><div class="ph"><img src="landing/directo.webp?v=4" width="780" height="1688" alt="Directo con botones de robo, pérdida y rebotes" loading="lazy" decoding="async"></div></article>
+    <article class="shot"><div><h3>Cada jugador</h3><p>Sus medias, desde dónde anota y qué puesto ocupa en el equipo.</p></div><div class="ph"><img src="landing/jugadora.webp?v=4" width="780" height="1500" alt="Ficha individual con el acierto por zonas y la comparación con el equipo" loading="lazy" decoding="async"></div></article>
+    <article class="shot"><div><h3>Tú y el rival</h3><p>Una barra por equipo y un veredicto claro: vas mejor, parecido o peor.</p></div><div class="ph"><img src="landing/cifras.webp?v=4" width="780" height="1560" alt="Estadísticas avanzadas: acierto por zonas y comparación con el rival" loading="lazy" decoding="async"></div></article>
   </div>
 </section>
 
@@ -465,8 +465,8 @@ footer a{display:inline-block;padding:10px 0}
     +row(blank(['','FEDERACIÓN DE BALONCESTO']),'pre')+row(blank([]),'pre')+row(blank(['','Estadísticas']),'pre')+row(blank(['','C.B. ENCINAR']),'pre')
     +row(['Num.','Nombre','MIN','PTS','A/I','%','A/I','%','A/I','%','DEF','OF','Tot.','AST','REC','PER','TC','TR','FC','FR','VAL','+/-'],'pre hd')
     +R.map(function(r){return row(line(r));}).join('')+row(line(TOT),'hd');
-  var cw=0,mine=false;
-  function cut(v){var c='inset(0 '+(100-v).toFixed(2)+'% 0 0)';$('xls').style.webkitClipPath=c;$('xls').style.clipPath=c;$('hand').style.transform='translateX('+(cw*v/100).toFixed(1)+'px)';$('uL').style.opacity=v<14?.35:1;$('uR').style.opacity=v>86?.35:1;}
+  var cw=0,mine=false,elXls=$('xls'),elHand=$('hand'),elUL=$('uL'),elUR=$('uR'),lastCut=-1;
+  function cut(v){var k=Math.round(v*100);if(k===lastCut)return;lastCut=k;var c='inset(0 '+(100-v).toFixed(2)+'% 0 0)';elXls.style.webkitClipPath=c;elXls.style.clipPath=c;elHand.style.transform='translateX('+(cw*v/100).toFixed(1)+'px)';elUL.style.opacity=v<14?.35:1;elUR.style.opacity=v>86?.35:1;}
   $('cut').addEventListener('input',function(){mine=true;cut(+this.value);});
 
   /* ---- Acta corta o amplia ---- */
@@ -641,21 +641,20 @@ footer a{display:inline-block;padding:10px 0}
   if(calm||!('IntersectionObserver' in window))all('.rv,.map').forEach(function(e){e.classList.add('in');});
 
   /* ---- Scroll: solo lee pageYOffset; las medidas se guardan al cargar y al cambiar de tamaño ---- */
-  var g0={},tick=0,imgs=all('.ph img');
+  var g0={},tick=0,imgs=all('.ph img'),elShot=$('shot'),elTiro=$('tiro'),lastS=-1,lastK=-1;
   function measure(){
     var y=window.pageYOffset,at=function(e){return e.getBoundingClientRect().top+y;},c=$('cmp');
     cw=c.clientWidth;c.style.fontSize=(cw/39)+'px';c.className='cmp'+(c.clientHeight/cw*39<60?' short':'');
-    g0={vh:window.innerHeight,a:at($('como-funciona')),ah:$('como-funciona').offsetHeight,s:at($('pantallas')),sh:$('pantallas').offsetHeight,t:at($('tiro')),over:imgs.map(function(i){return Math.max(0,i.offsetHeight-i.parentNode.clientHeight+16);})};
-    move();
+    g0={vh:window.innerHeight,a:at($('como-funciona')),ah:$('como-funciona').offsetHeight,s:at($('pantallas')),sh:$('pantallas').offsetHeight,t:at(elTiro),over:imgs.map(function(i){return Math.max(0,i.offsetHeight-i.parentNode.clientHeight+16);})};
+    lastCut=-1;lastS=-1;lastK=-1;move();
   }
   var unit=function(v){return Math.max(0,Math.min(1,v));};
   function move(){
     tick=0;var y=window.pageYOffset,h=g0.vh;
     if(!mine){var p=unit((y-g0.a)/(g0.ah-h));cut(97-94*unit((p-.12)/.66));}
-    if(!calm){var s=unit((y+h-g0.s-h*.55)/(g0.sh+h*.1));imgs.forEach(function(im,i){im.style.transform='translateY('+(-g0.over[i]*Math.min(.85,s)).toFixed(1)+'px)';});}
-    var k=calm?1:unit((y+h*.86-g0.t)/(h*.55)),q=Math.min(1,k/.78),d=unit((k-.78)/.22);
-    $('shot').setAttribute('transform','translate('+((1-q)*(1-q)*14+2*q*(1-q)*150+q*q*261).toFixed(1)+' '+((1-q)*(1-q)*250-2*q*(1-q)*150+q*q*92+d*98).toFixed(1)+')');
-    if(d>.2)$('tiro').classList.add('in');else if(!k)$('tiro').classList.remove('in');
+    if(!calm){var s=unit((y+h-g0.s-h*.55)/(g0.sh+h*.1)),sk=Math.round(s*1000);if(sk!==lastS){lastS=sk;var ms=Math.min(.85,s);imgs.forEach(function(im,i){im.style.transform='translateY('+(-g0.over[i]*ms).toFixed(1)+'px)';});}}
+    var k=calm?1:unit((y+h*.86-g0.t)/(h*.55)),kk=Math.round(k*1000);
+    if(kk!==lastK){lastK=kk;var q=Math.min(1,k/.78),d=unit((k-.78)/.22);elShot.setAttribute('transform','translate('+((1-q)*(1-q)*14+2*q*(1-q)*150+q*q*261).toFixed(1)+' '+((1-q)*(1-q)*250-2*q*(1-q)*150+q*q*92+d*98).toFixed(1)+')');if(d>.2)elTiro.classList.add('in');else if(!k)elTiro.classList.remove('in');}
   }
   window.addEventListener('scroll',function(){if(!tick)tick=requestAnimationFrame(move);},{passive:true});
   window.addEventListener('resize',measure);window.addEventListener('load',measure);all('details').forEach(function(d){d.addEventListener('toggle',measure);});
