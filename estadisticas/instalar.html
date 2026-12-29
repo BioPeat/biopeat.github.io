@@ -45,9 +45,9 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 .brand svg{width:40px;height:40px;margin-right:9px;margin-left:-4px}
 .bar .see{font-weight:700;padding:11px 0;text-underline-offset:4px}
 .pitch{padding:8px 0 26px}
-h1{font-size:66px;font-size:clamp(58px,18.4vw,150px);line-height:.93}
+h1{font-size:66px;font-size:clamp(58px,18.4vw,150px)}
 .lead{margin-top:16px;font-size:19px;line-height:1.36;max-width:29em;font-weight:500}
-.go{margin-top:20px}
+.go{margin-top:20px;display:flex;align-items:center}
 .btn{display:inline-flex;align-items:center;justify-content:center;width:100%;min-height:62px;padding:0 32px;border-radius:8px;background:#fff;color:var(--ink);font-weight:800;font-size:21px;text-decoration:none;transition:transform .14s ease-out}
 .btn:active{transform:scale(.97)}
 .btn svg{width:23px;height:23px;margin-right:10px;flex:none}
@@ -141,7 +141,8 @@ h1{font-size:66px;font-size:clamp(58px,18.4vw,150px);line-height:.93}
 .shot h3{font-size:38px}
 .shot p{margin:8px 0 20px;line-height:1.35}
 .ph{height:440px;border:8px solid var(--ink);border-bottom:0;border-radius:30px 30px 0 0;overflow:hidden;background:#f3f5f8}
-.ph img{width:100%;height:auto;will-change:transform}
+.ph img{width:100%;height:auto}
+.wide,.map,.why,.vid,.inst,.faq{contain:layout style}
 
 .why{padding:64px 0 60px}
 .why .list{margin-top:26px;border-top:4px solid var(--ink)}
@@ -150,12 +151,12 @@ h1{font-size:66px;font-size:clamp(58px,18.4vw,150px);line-height:.93}
 .benefit p{margin-top:7px;color:var(--soft);max-width:34em}
 
 /* Miniatura del vídeo y vídeo a pantalla completa */
-.go{display:flex;align-items:center}.acts{flex:1;min-width:0}.acts button{padding-left:12px;padding-right:12px;white-space:nowrap}
+.acts{flex:1;min-width:0}.acts button{padding-left:12px;padding-right:12px;white-space:nowrap}
 .mini{position:relative;flex:none;display:block;width:82px;height:120px;margin-left:16px;border-radius:12px;overflow:hidden;background:#0d1729;box-shadow:0 0 0 3px #fff;transition:transform .14s ease-out;-webkit-tap-highlight-color:transparent}
 .mini:active{transform:scale(.96)}
 .mini video{display:block;width:100%;height:100%;object-fit:cover}
 .mini svg{position:absolute;left:50%;top:50%;width:38px;height:38px;margin:-19px}
-.dock{display:flex}.dv{position:relative;flex:none;width:52px;height:52px;margin-left:10px;border-radius:8px;overflow:hidden;background:#0d1729 url(landing/mini.webp?v=4) center/cover}
+.dv{position:relative;flex:none;width:52px;height:52px;margin-left:10px;border-radius:8px;overflow:hidden;background:#0d1729 url(landing/mini.webp?v=4) center/cover}
 .dv svg{position:absolute;left:50%;top:50%;width:28px;height:28px;margin:-14px}
 .full{position:fixed;top:0;right:0;bottom:0;left:0;z-index:85;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#1b0507;padding:10px 14px;padding-bottom:calc(12px + env(safe-area-inset-bottom,0px));animation:up .24s cubic-bezier(.2,.8,.2,1)}
 .full .fv{position:relative;flex:1;min-height:0;width:100%}
@@ -197,7 +198,7 @@ h1{font-size:66px;font-size:clamp(58px,18.4vw,150px);line-height:.93}
 footer{background:var(--ink);color:#fff;padding:26px 0 112px}
 footer a{display:inline-block;padding:10px 0}
 
-.dock{position:fixed;left:0;right:0;bottom:0;z-index:50;padding:10px 14px;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px));background:var(--ink);transform:translateY(110%);visibility:hidden;transition:transform .25s ease-out,visibility 0s .25s}
+.dock{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:50;padding:10px 14px;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px));background:var(--ink);transform:translateY(110%);visibility:hidden;transition:transform .25s ease-out,visibility 0s .25s}
 .dock.on{transform:none;visibility:visible;transition:transform .25s ease-out}
 .dock .btn{min-height:54px}.dock .btn:focus-visible{outline-color:#fff}
 
@@ -269,7 +270,7 @@ footer a{display:inline-block;padding:10px 0}
       <p class="lead">Importa el acta de la FBM, en Excel o PDF, y mira qué decide tus partidos. Lo que falte, lo apuntas con un toque.</p>
       <div class="go"><div class="acts">
         <button type="button" class="btn" id="install" data-install><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg><span>Instalar gratis</span></button>
-        <a class="alt" id="openApp" href="./?from=landing">Abrir en el navegador</a></div><a class="mini" id="mini" href="#video" data-video aria-label="Ver el vídeo de la app"><video id="mini-v" muted loop playsinline webkit-playsinline preload="none" poster="landing/mini.webp?v=4" src="landing/mini.mp4?v=4" tabindex="-1" aria-hidden="true"></video><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#c01f2e"/><path d="M16 12v16l13-8z" fill="#fff"/></svg></a>
+        <a class="alt" id="openApp" href="./?from=landing">Abrir en el navegador</a></div><a class="mini" id="mini" href="#video" data-video aria-label="Ver el vídeo de la app"><video id="mini-v" width="216" height="316" muted loop playsinline webkit-playsinline preload="none" poster="landing/mini.webp?v=4" src="landing/mini.mp4?v=4" tabindex="-1" aria-hidden="true"></video><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#c01f2e"/><path d="M16 12v16l13-8z" fill="#fff"/></svg></a>
       </div>
     </div>
   </div>
@@ -656,8 +657,10 @@ footer a{display:inline-block;padding:10px 0}
     var k=calm?1:unit((y+h*.86-g0.t)/(h*.55)),kk=Math.round(k*1000);
     if(kk!==lastK){lastK=kk;var q=Math.min(1,k/.78),d=unit((k-.78)/.22);elShot.setAttribute('transform','translate('+((1-q)*(1-q)*14+2*q*(1-q)*150+q*q*261).toFixed(1)+' '+((1-q)*(1-q)*250-2*q*(1-q)*150+q*q*92+d*98).toFixed(1)+')');if(d>.2)elTiro.classList.add('in');else if(!k)elTiro.classList.remove('in');}
   }
+  var rtick=0;
   window.addEventListener('scroll',function(){if(!tick)tick=requestAnimationFrame(move);},{passive:true});
-  window.addEventListener('resize',measure);window.addEventListener('load',measure);all('details').forEach(function(d){d.addEventListener('toggle',measure);});
+  window.addEventListener('resize',function(){if(!rtick)rtick=requestAnimationFrame(function(){rtick=0;measure();});},{passive:true});
+  window.addEventListener('load',measure,{once:true});all('details').forEach(function(d){d.addEventListener('toggle',measure);});
   measure();
 
   if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js?v=12.3',{scope:'./',updateViaCache:'none'}).catch(function(){});
