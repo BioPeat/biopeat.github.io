@@ -11,10 +11,10 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <title>Estadísticas</title>
-  <link rel="manifest" href="manifest.json?v=12.6">
+  <link rel="manifest" href="manifest.json?v=12.7">
   <link rel="icon" href="assets/icon-192.png?v=12.4">
   <link rel="apple-touch-icon" href="assets/icon-192.png?v=12.4">
-  <link rel="stylesheet" href="styles.css?v=20261229r2">
+  <link rel="stylesheet" href="styles.css?v=20261229r3">
   <script>try{const t=localStorage.getItem('estadisticas_theme')||'light',c=t==='dark'?'#0b0f16':'#f3f5f8';document.documentElement.dataset.theme=t;document.documentElement.style.colorScheme=t;document.querySelector('meta[name=theme-color]').content=c;const cs=document.querySelector('meta[name=color-scheme]');if(cs)cs.content=t;document.documentElement.style.backgroundColor=c}catch(e){}</script>
 </head>
 <body>
@@ -44,28 +44,28 @@
         <span><b>Estadísticas</b><small>Mi equipo</small></span>
       </button>
       <div class="top-actions">
-        <button class="team-switch" id="teamButton" data-action="open-teams" aria-label="Cambiar equipo"><span>⇄</span><span><b>Mi equipo</b><small>Sin temporada</small></span></button>
+        <button class="team-switch" id="teamButton" data-action="open-teams" aria-label="Cambiar equipo"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3l4 4-4 4M20 7H4M8 21l-4-4 4-4M4 17h16"/></svg></span><span><b>Mi equipo</b><small>Sin temporada</small></span></button>
         <button class="status" id="syncStatus" data-action="open-sync"><span></span><b>Local</b></button>
-        <button class="top-action-button" data-action="install" aria-label="Instalar"><b>⇩</b><span>Instalar</span></button>
-        <button class="top-action-button" data-action="toggle-theme" aria-label="Cambiar tema"><b>◐</b><span>Tema</span></button>
-        <button class="top-action-button" data-action="open-settings" aria-label="Ajustes"><b>•••</b><span>Ajustes</span></button>
+        <button class="top-action-button" data-action="install" aria-label="Instalar"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span><span>Instalar</span></button>
+        <button class="top-action-button" data-action="toggle-theme" aria-label="Cambiar tema"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></span><span>Tema</span></button>
+        <button class="top-action-button" data-action="open-settings" aria-label="Ajustes"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg></span><span>Ajustes</span></button>
       </div>
     </header>
     <aside class="sidebar" aria-label="Secciones">
       <nav>
-        <button data-go="live"><span>●</span><span><b>Directo</b></span></button>
-        <button data-go="team" aria-current="page"><span>▦</span><span><b>Equipo</b></span></button>
-        <button data-go="players"><span>♙</span><span><b class="team-players-label">Jugadores</b></span></button>
-        <button data-go="games"><span>□</span><span><b>Partidos</b></span></button>
+        <button data-go="live"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8"/></svg></span><span><b>Directo</b></span></button>
+        <button data-go="team" aria-current="page"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></span><span><b>Equipo</b></span></button>
+        <button data-go="players"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg></span><span><b class="team-players-label">Jugadores</b></span></button>
+        <button data-go="games"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/></svg></span><span><b>Partidos</b></span></button>
       </nav>
       <footer><b id="roleLabel">ADMIN</b><small>v12.3</small></footer>
     </aside>
     <main id="main" tabindex="-1"><div id="view"></div></main>
     <nav class="bottom-nav" aria-label="Secciones">
-      <button data-go="live"><span>●</span><b>Directo</b></button>
-      <button data-go="team" aria-current="page"><span>▦</span><b>Equipo</b></button>
-      <button data-go="players"><span>♙</span><b class="team-players-label">Jugadores</b></button>
-      <button data-go="games"><span>□</span><b>Partidos</b></button>
+      <button data-go="live"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8"/></svg></span><b>Directo</b></button>
+      <button data-go="team" aria-current="page"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></span><b>Equipo</b></button>
+      <button data-go="players"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg></span><b class="team-players-label">Jugadores</b></button>
+      <button data-go="games"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/></svg></span><b>Partidos</b></button>
     </nav>
     <div class="safe-area-guard" aria-hidden="true"></div>
   </div>
@@ -73,6 +73,6 @@
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <input id="fileInput" type="file" accept=".xlsx,.pdf,application/pdf" multiple hidden>
   <script defer src="config.js?v=12.3"></script>
-  <script defer src="app.js?v=20261229r2"></script>
+  <script defer src="app.js?v=20261229r3"></script>
 </body>
 </html>
