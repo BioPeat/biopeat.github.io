@@ -1,6 +1,6 @@
-const CACHE='estadisticas-v12.3-20270101r1';
-const CORE=['./','./index.html','./styles.css?v=20270101r1','./styles-extra.css?v=20270101r1','./app.js?v=20270101r1','./app-extra.js?v=20270101r1','./config.js?v=12.3','./manifest.json?v=12.7'];
-const OPTIONAL=['./acta-pdf.js?v=20270101r1','./qr.js?v=12.3','./assets/jszip.min.js','./instalar.html','./landing/equipo.webp','./assets/icon-192.png?v=12.4','./assets/icon-512.png?v=12.4','./assets/icon-maskable-512.png?v=12.4'];
+const CACHE='estadisticas-v12.3-20270101r2';
+const CORE=['./','./index.html','./styles.css?v=20270101r2','./styles-extra.css?v=20270101r2','./app.js?v=20270101r2','./app-extra.js?v=20270101r2','./config.js?v=12.3','./manifest.json?v=12.7'];
+const OPTIONAL=['./acta-pdf.js?v=20270101r2','./qr.js?v=12.3','./assets/jszip.min.js','./instalar.html','./landing/equipo.webp','./assets/icon-192.png?v=12.4','./assets/icon-512.png?v=12.4','./assets/icon-maskable-512.png?v=12.4'];
 const SHARE_CACHE='estadisticas-shared-files';
 const STATIC_RE=/\.(css|js|png|webp|svg|json|woff2?)$/i;
 let _cacheP=null;
